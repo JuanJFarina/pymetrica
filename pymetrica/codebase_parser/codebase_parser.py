@@ -65,7 +65,7 @@ def parse_codebase(dir_path: str) -> Codebase:  # pylint: disable=too-many-local
             code_lines=lines,
             code=source,
         )
-        log.debug(f"parse_codebase.{module = }")
+        log.debug(f"parse_codebase.{module.filepath = }")
         list_reference.append(module)
 
     total_files = sum(len(files) for files in layers.values()) + len(root_files)
