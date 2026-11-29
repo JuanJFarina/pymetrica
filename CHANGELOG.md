@@ -6,6 +6,8 @@
 
 ### Feature
 
+* feat(code): add component size to architecture stats ([`bdcba6f`](https://github.com/JuanJFarina/pymetrica/commit/bdcba6f2cec0cd54714ae4f9961ac2ff2a9d5a5c))
+
 * feat(code): implement architecture status metric calculator with graph and diagram generation ([`b2f6316`](https://github.com/JuanJFarina/pymetrica/commit/b2f631668b4f394b4c1e4acff52a5a4c2d8c8b05))
 
 ### Fix
