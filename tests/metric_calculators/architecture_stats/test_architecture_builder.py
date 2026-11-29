@@ -16,16 +16,19 @@ def test_builds_depth_limited_architecture_and_projects_dependencies() -> None:
             Node(
                 name="acme.main",
                 dependencies=["acme.api.routes.healthcheck"],
+                lloc_number=35,
             ),
             Node(
                 name="acme.api.routes.healthcheck",
                 dependencies=["acme.domain.service"],
+                lloc_number=120,
             ),
             Node(
                 name="acme.api.routes.salary",
                 dependencies=["acme.domain.service"],
+                lloc_number=180,
             ),
-            Node(name="acme.domain.service", dependencies=[]),
+            Node(name="acme.domain.service", dependencies=[], lloc_number=40),
         ],
         edges=[
             Edge(
@@ -71,6 +74,8 @@ def test_builds_depth_limited_architecture_and_projects_dependencies() -> None:
         "acme.api.routes.healthcheck",
         "acme.api.routes.salary",
     ]
+    assert routes.lloc_number == 300
+    assert main.lloc_number == 35
     assert routes.dependencies == [
         Dependency(target="acme.domain.service", weight=5),
     ]

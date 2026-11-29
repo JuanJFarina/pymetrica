@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from pymetrica.metric_calculators.architecture_stats.module_paths import (
+from pymetrica.metric_calculators.architecture_stats.dependencies_visitor import (
     filepath_to_module_name,
 )
 

@@ -18,6 +18,7 @@ class Dependency(BaseModel):
 class Component(Abstraction):
     concrete_modules: list[str]
     dependencies: list[Dependency]
+    lloc_number: int = 0
 
 
 class Container(Abstraction):

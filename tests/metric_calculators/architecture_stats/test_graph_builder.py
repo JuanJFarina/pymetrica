@@ -64,6 +64,10 @@ def test_creates_graph_from_src_layout(tmp_path: Path) -> None:
     assert [(edge.source, edge.target) for edge in graph.edges] == [
         ("acme.main", "acme.api.routes"),
     ]
+    assert {node.name: node.lloc_number for node in graph.nodes} == {
+        "acme.api.routes": 1,
+        "acme.main": 1,
+    }
     node_hashes = {node.name: node.code_hash for node in graph.nodes}
     assert (
         node_hashes["acme.api.routes"]

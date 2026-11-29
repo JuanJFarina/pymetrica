@@ -4,8 +4,7 @@ from hashlib import sha256
 from pymetrica.models import Code, Codebase, Edge, Graph, Node
 from pymetrica.utils import log
 
-from .dependencies_visitor import DependenciesVisitor
-from .module_paths import filepath_to_module_name
+from .dependencies_visitor import DependenciesVisitor, filepath_to_module_name
 
 
 def create_graph(codebase: Codebase) -> Graph:
@@ -40,6 +39,7 @@ def create_graph(codebase: Codebase) -> Graph:
                 name=module_name,
                 dependencies=dependencies,
                 code_hash=sha256(code.code.encode()).hexdigest(),
+                lloc_number=code.lloc_number,
             ),
         )
 

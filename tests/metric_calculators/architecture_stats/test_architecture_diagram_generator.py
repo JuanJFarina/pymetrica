@@ -15,6 +15,7 @@ def _architecture() -> Container:
         parent_container_name="acme.api",
         concrete_modules=["acme.api.routes"],
         dependencies=[],
+        lloc_number=80,
     )
     api = Container(
         hash="api",
@@ -36,6 +37,7 @@ def _architecture() -> Container:
                 weight=5,
             ),
         ],
+        lloc_number=35,
     )
     return Container(
         hash="acme",
@@ -55,10 +57,10 @@ def test_renders_components_in_nested_container_subgraphs() -> None:
         "flowchart TB\n"
         '    subgraph container_0["acme"]\n'
         "        direction TB\n"
-        '        component_bbbbbbbbbbbbbbbb["main"]\n'
+        '        component_bbbbbbbbbbbbbbbb["main (0.0k)"]\n'
         '        subgraph container_1["api"]\n'
         "            direction TB\n"
-        '            component_aaaaaaaaaaaaaaaa["routes"]\n'
+        '            component_aaaaaaaaaaaaaaaa["routes (0.1k)"]\n'
         "        end\n"
         "    end\n"
         "    component_bbbbbbbbbbbbbbbb -->|5| component_aaaaaaaaaaaaaaaa"

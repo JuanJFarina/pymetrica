@@ -37,6 +37,11 @@ def _collect_abstractions(
     return containers, components
 
 
+def _component_label(component: Component) -> str:
+    name = component.name.rsplit(".", maxsplit=1)[-1]
+    return f"{name} ({component.lloc_number / 1000:.1f}k)"
+
+
 def architecture_to_mermaid(architecture: Container) -> str:
     containers, components = _collect_abstractions(architecture)
     containers.sort(key=lambda container: container.name)
@@ -71,7 +76,7 @@ def architecture_to_mermaid(architecture: Container) -> str:
         for component in direct_components:
             lines.append(
                 f"{prefix}    {component_ids[component.name]}"
-                f'["{component.name.rsplit(".", maxsplit=1)[-1]}"]',
+                f'["{_component_label(component)}"]',
             )
         for child in child_containers:
             render_container(child, indent + 1)

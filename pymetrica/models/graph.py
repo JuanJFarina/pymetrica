@@ -5,6 +5,7 @@ class Node(BaseModel):
     name: str
     dependencies: list[str]
     code_hash: str = ""
+    lloc_number: int = 0
 
 
 class Edge(BaseModel):

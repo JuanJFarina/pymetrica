@@ -87,6 +87,7 @@ def _new_component(
         parent_container_name=parent.name,
         concrete_modules=[],
         dependencies=[],
+        lloc_number=0,
     )
 
 
@@ -156,6 +157,7 @@ class _ArchitectureBuilder:
                 )
             component = self._ensure_component(component_name, parent_name)
             component.concrete_modules.append(node.name)
+            component.lloc_number += node.lloc_number
             self.owner_by_concrete_name[node.name] = component.name
 
     def _map_packages(self) -> None:
