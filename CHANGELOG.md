@@ -10,6 +10,10 @@
 
 ### Fix
 
+* fix(config): solve lint issue ([`0d78066`](https://github.com/JuanJFarina/pymetrica/commit/0d780664e077361252692e1b4ffbc78a5452ed73))
+
+* fix(config): remote long module log ([`0b19165`](https://github.com/JuanJFarina/pymetrica/commit/0b1916569ba4d95aad2dc7bc15274b3f042a8a48))
+
 * fix(config): small tweaks ([`244b4a9`](https://github.com/JuanJFarina/pymetrica/commit/244b4a95ebdcf5e175a68c1f6812eb980849384f))
 
 * fix(code): catch unicode decode error in file text reading ([`f9212cf`](https://github.com/JuanJFarina/pymetrica/commit/f9212cfd9ee265ad2f43ec0923b14003d7393dec))
