@@ -193,10 +193,10 @@ class _ArchitectureBuilder:
         if group_deps_to_container:
             target_component = self.components.get(target)
             if (
-                isinstance(target_component, Component)
+                target_component is not None
                 and target_component.parent_container_name != self.root.name
             ):
-                projected_target = target_component.parent_container_name
+                projected_target = target_component.parent_container_name  # type: ignore[assignment]
         if self._targets_ancestor_container(source, projected_target):
             return None
         return projected_target
