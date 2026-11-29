@@ -1,11 +1,13 @@
 from pydantic import BaseModel
 
+from .value_objects import NonNegativeInt, StrPath
+
 
 class Code(BaseModel):
-    filepath: str
+    filepath: StrPath
     filename: str
-    lloc_number: int
-    comments_number: int
+    lloc_number: NonNegativeInt
+    comments_number: NonNegativeInt
     code_lines: list[str]
     code: str
 
@@ -17,7 +19,7 @@ class Code(BaseModel):
 
     @property
     def maintainability_cost(self) -> float:
-        hv_density = (self.hv_number or 0) / (self.lloc_number or 1)
-        cc_density = (self.cc_number or 0) / (self.lloc_number or 1)
-        average_lloc_mc = (hv_density * ((cc_density) * 100 or 1)) / 20
-        return average_lloc_mc + self.lloc_number * 0.001
+        hv = self.hv_number or 0
+        cc = self.cc_number or 0
+        complexity = (hv * ((cc) * 100 or 1)) / 20
+        return complexity + self.lloc_number * 0.001

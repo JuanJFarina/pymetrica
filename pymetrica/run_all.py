@@ -1,13 +1,14 @@
-import sys
-
 import click
 
 from pymetrica.codebase_parser import parse_codebase
 from pymetrica.models.metric import Metric, Results
 from pymetrica.report_generators.reports_mapping import REPORTS_MAPPING
+from pymetrica.utils.profiler import run_profiler
+from pymetrica.utils.settings import update_config_from_pyproject
 
 from .metric_calculators import (
     AlocCalculator,
+    BaseStatsCalculator,
     CCCalculator,
     HalsteadVolumeCalculator,
     InstabilityCalculator,
@@ -15,6 +16,7 @@ from .metric_calculators import (
     PrimitiveObsessionCalculator,
 )
 
+base_stats_calculator: BaseStatsCalculator = BaseStatsCalculator()
 aloc_calculator: AlocCalculator = AlocCalculator()
 cc_calculator: CCCalculator = CCCalculator()
 hv_calculator: HalsteadVolumeCalculator = HalsteadVolumeCalculator()
@@ -25,19 +27,30 @@ instability_calculator: InstabilityCalculator = InstabilityCalculator()
 
 @click.command()
 @click.option(
+    "-a",
+    "--audit",
+    is_flag=True,
+    help="Whether to get top findings regardless of threshold values.",
+)
+@click.option(
+    "-lr",
     "--long-report",
     is_flag=True,
     help="Whether to generate a long summary report for each metric.",
 )
-@click.argument("dir_path")
 @click.option("-rt", "--report-type", type=str, default="BASIC_TERMINAL")
+@click.argument("dir_path", default=".")
+@run_profiler
 def run_all(
     dir_path: str,
     report_type: str,
+    audit: bool = False,
     long_report: bool = False,
 ) -> None:
+    update_config_from_pyproject(dir_path)
     codebase = parse_codebase(dir_path)
     metrics = list[Metric[Results]]()
+    metrics.append(base_stats_calculator.calculate_metric(codebase))
     metrics.append(aloc_calculator.calculate_metric(codebase))
     metrics.append(cc_calculator.calculate_metric(codebase))
     metrics.append(hv_calculator.calculate_metric(codebase))
@@ -48,9 +61,8 @@ def run_all(
     report_generator = REPORTS_MAPPING[report_type](metrics)
 
     if long_report:
-        report = report_generator.long_report
+        report = report_generator.long_report(audit)
     else:
-        report = report_generator.short_report
+        report = report_generator.short_report(audit)
 
-    click.echo(report.content)
-    sys.exit(report.exit_status)
+    report.echo_and_exit()

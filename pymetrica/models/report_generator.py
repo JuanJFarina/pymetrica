@@ -1,8 +1,10 @@
+import sys
 from abc import ABC, abstractmethod
 from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any, TypeVar
 
+import click
 from pydantic import BaseModel
 
 from .metric import Metric, Results
@@ -14,37 +16,37 @@ class Report(BaseModel):
     content: str
     exit_status: int = 0
 
+    def echo_and_exit(self) -> None:
+        click.echo(self.content)
+        if self.exit_status:
+            sys.exit(self.exit_status)
+
 
 @dataclass
 class ReportGenerator(ABC):
     metrics: Sequence[Metric[Any]]
 
     @property
-    @abstractmethod
-    def short_report(self) -> Report:
-        raise NotImplementedError(
-            "Subclasses of ReportGenerator must implement this method.",
-        )
-
-    @property
-    @abstractmethod
-    def long_report(self) -> Report:
-        raise NotImplementedError(
-            "Subclasses of ReportGenerator must implement this method.",
-        )
-
-    @property
     def exit_status(self) -> int:
         return sum(
-            metric.exit_code
-            for metric in self.metrics
-            if metric.results.exceeds_threshold
+            metric.exit_code for metric in self.metrics if metric.exceeds_threshold()
         )
 
-    @property
-    def fail_messages(self) -> str:
+    def fail_messages(self, audit: bool = False) -> str:
         return "\n".join(
-            metric.results.fail_message
+            metric.fail_message
             for metric in self.metrics
-            if metric.results.exceeds_threshold
+            if metric.exceeds_threshold(audit)
+        )
+
+    @abstractmethod
+    def short_report(self, audit: bool = False) -> Report:
+        raise NotImplementedError(
+            "Subclasses of ReportGenerator must implement this method.",
+        )
+
+    @abstractmethod
+    def long_report(self, audit: bool = False) -> Report:
+        raise NotImplementedError(
+            "Subclasses of ReportGenerator must implement this method.",
         )
