@@ -10,6 +10,8 @@
 
 ### Fix
 
+* fix(config): restore condition and ignore type warning ([`21c47d7`](https://github.com/JuanJFarina/pymetrica/commit/21c47d7d7571c35aeee9a647a85e5e5eb3035b7f))
+
 * fix(config): solve lint issue ([`0d78066`](https://github.com/JuanJFarina/pymetrica/commit/0d780664e077361252692e1b4ffbc78a5452ed73))
 
 * fix(config): remote long module log ([`0b19165`](https://github.com/JuanJFarina/pymetrica/commit/0b1916569ba4d95aad2dc7bc15274b3f042a8a48))
