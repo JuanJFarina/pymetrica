@@ -2,7 +2,7 @@
 
 
 
-## v1.7.0 (2026-11-28)
+## v1.7.0 (2026-11-29)
 
 ### Feature
 
@@ -19,6 +19,12 @@
 ### Unknown
 
 * implement architecture depth and deps grouping with hashing ([`5260a49`](https://github.com/JuanJFarina/pymetrica/commit/5260a49e3942599d82d34198733c0de5d6b8fd12))
+
+* fix ruff format ([`d42edf3`](https://github.com/JuanJFarina/pymetrica/commit/d42edf378886b408242bf92a832d218942ab42aa))
+
+* fix lint issues ([`19f28a7`](https://github.com/JuanJFarina/pymetrica/commit/19f28a7163ca763f7aa5ac0d80231d62a6ec23a3))
+
+* re-trigger pr ([`0bbdbf7`](https://github.com/JuanJFarina/pymetrica/commit/0bbdbf72c39e0ed1002abf1a9a3849d05461ea3c))
 
 
 ## v1.6.0 (2026-07-30)
