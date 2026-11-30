@@ -5,10 +5,10 @@ from pathlib import Path
 from pymetrica.models import Code, Codebase, Container, Graph, MetricCalculator
 
 from .architecture_builder import from_graph_to_architecture
-from .architecture_stats_metric import (
-    ArchitectureStatsMetric,
-    ArchitectureStatsResults,
-    LayerArchitectureStats,
+from .architecture_health_metric import (
+    ArchitectureHealthMetric,
+    ArchitectureHealthResults,
+    LayerArchitectureHealth,
 )
 from .diagram_generator import create_diagram
 from .graph_builder import create_graph, filepath_to_module_name
@@ -20,13 +20,13 @@ Files = list[Code]
 @dataclass(frozen=True)
 class ArchitectureAnalysis:
     graph: Graph
-    metric: ArchitectureStatsMetric
+    metric: ArchitectureHealthMetric
     architecture: Container | None = None
     diagram: str | None = None
 
 
-class ArchitectureStatsCalculator(MetricCalculator[ArchitectureStatsResults]):
-    def calculate_metric(self, codebase: Codebase) -> ArchitectureStatsMetric:
+class ArchitectureHealthCalculator(MetricCalculator[ArchitectureHealthResults]):
+    def calculate_metric(self, codebase: Codebase) -> ArchitectureHealthMetric:
         return self.analyze(codebase).metric
 
     def analyze(
@@ -60,7 +60,7 @@ class ArchitectureStatsCalculator(MetricCalculator[ArchitectureStatsResults]):
         self,
         codebase: Codebase,
         graph: Graph,
-    ) -> ArchitectureStatsMetric:
+    ) -> ArchitectureHealthMetric:
         files_by_layer: dict[Layer, Files] = codebase.layers.copy()
         files_by_layer[codebase.root_folder_path] = codebase.root_files
         layer_names = {
@@ -99,7 +99,7 @@ class ArchitectureStatsCalculator(MetricCalculator[ArchitectureStatsResults]):
                 afferent_coupling[target_layer] += edge.weight
 
         layers = {
-            layer_names[path]: LayerArchitectureStats(
+            layer_names[path]: LayerArchitectureHealth(
                 size_klloc=layer_lloc[layer_names[path]] / 1000,
                 instability=self._calculate_instability(
                     layer_names[path],
@@ -112,13 +112,13 @@ class ArchitectureStatsCalculator(MetricCalculator[ArchitectureStatsResults]):
             if layer_names[path] in active_layers
         }
 
-        return ArchitectureStatsMetric(
-            name="Architecture Stats",
+        return ArchitectureHealthMetric(
+            name="Architecture Health",
             description=(
-                "Architecture Stats summarizes each layer's size, instability, "
+                "Architecture Health summarizes each layer's size, instability, "
                 "and outgoing dependencies."
             ),
-            results=ArchitectureStatsResults(layers=layers),
+            results=ArchitectureHealthResults(layers=layers),
         )
 
     @staticmethod

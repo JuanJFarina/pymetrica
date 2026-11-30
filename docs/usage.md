@@ -95,7 +95,7 @@ Metric: Maintainability Cost
 maintainability_cost: 50.678396768622775
 raw_line_cost: 50.638396768622776
 ----------------------------------------------------------------------------------------------------
-Metric: Architecture Stats
+Metric: Architecture Health
 root:
   size_klloc: 0.04
   instability: 1.0
@@ -136,9 +136,9 @@ When `--diagram` is set without a filename, Pymetrica writes
 - `HV` for Halstead volume.
 - `PO` for primitive obsession in type annotations.
 - `MC` for maintainability cost.
-- `Architecture Stats` for layer size, coupling, instability, and dependencies.
+- `Architecture Health` for layer size, coupling, instability, and dependencies.
 
-Base Stats is informational. Architecture Stats contributes exit code `32`
+Base Stats is informational. Architecture Health contributes exit code `32`
 when a configured layer dependency allowlist is violated.
 
 See [Metrics](metrics.md) for the full definitions and reporting details.

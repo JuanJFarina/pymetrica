@@ -2,7 +2,7 @@ from hashlib import sha256
 from pathlib import Path
 
 from pymetrica.codebase_parser import parse_codebase
-from pymetrica.metric_calculators.architecture_stats.graph_builder import create_graph
+from pymetrica.metric_calculators.architecture_health.graph_builder import create_graph
 from pymetrica.models import Codebase
 
 

@@ -87,6 +87,12 @@ def parse_codebase(dir_path: str) -> Codebase:  # pylint: disable=too-many-local
         functions_number=total_functions_definitions,
         layers=layers,
         root_files=root_files,
+        estimated_k_tokens=int(sum(
+            code.estimated_token_count
+            for code in root_files + [
+                file for layer in layers.values() for file in layer
+            ]
+        ) / 1000),
     )
 
 

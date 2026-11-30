@@ -17,7 +17,7 @@ and coupling.
 - Produce machine-readable output with the `JSON` report backend.
 - Reuse the parser and metric calculators directly from Python.
 - Install bundled `pre-commit` hooks for automated metric checks.
-- Drill into individual metrics such as ALOC, CC, HV, PO, MC, and Architecture Stats.
+- Drill into individual metrics such as ALOC, CC, HV, PO, MC, and Architecture Health.
 
 ## Quick Start
 

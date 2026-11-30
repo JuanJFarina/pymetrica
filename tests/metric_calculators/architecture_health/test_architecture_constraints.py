@@ -4,15 +4,15 @@ from types import SimpleNamespace
 
 from pytest import MonkeyPatch
 
-from pymetrica.metric_calculators.architecture_stats import (
-    ArchitectureStatsCalculator,
+from pymetrica.metric_calculators.architecture_health import (
+    ArchitectureHealthCalculator,
 )
 from pymetrica.models import Codebase
 from pymetrica.report_generators import REPORTS_MAPPING
 from pymetrica.utils.settings import Config, Configuration, update_config_from_pyproject
 
 metric_module = import_module(
-    "pymetrica.metric_calculators.architecture_stats.architecture_stats_metric",
+    "pymetrica.metric_calculators.architecture_health.architecture_health_metric",
 )
 
 
@@ -49,7 +49,7 @@ def test_passes_when_layer_dependencies_are_allowed(
     big_codebase: Codebase,
     monkeypatch: MonkeyPatch,
 ) -> None:
-    metric = ArchitectureStatsCalculator().calculate_metric(big_codebase)
+    metric = ArchitectureHealthCalculator().calculate_metric(big_codebase)
     monkeypatch.setattr(
         metric_module,
         "Config",
@@ -68,7 +68,7 @@ def test_fails_with_exit_code_32_for_disallowed_dependencies(
     big_codebase: Codebase,
     monkeypatch: MonkeyPatch,
 ) -> None:
-    metric = ArchitectureStatsCalculator().calculate_metric(big_codebase)
+    metric = ArchitectureHealthCalculator().calculate_metric(big_codebase)
     monkeypatch.setattr(
         metric_module,
         "Config",

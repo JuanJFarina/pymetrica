@@ -76,7 +76,7 @@ Metric: Maintainability Cost
 maintainability_cost: 50.678396768622775
 raw_line_cost: 50.638396768622776
 ----------------------------------------------------------------------------------------------------
-Metric: Architecture Stats
+Metric: Architecture Health
 root:
   size_klloc: 0.04
   instability: 1.0
@@ -149,7 +149,8 @@ metrics.
 ## Base Stats
 
 Summarizes the resolved analysis root, folder and file counts, logical lines of
-code, comments, classes, and functions. Base Stats is informational and never
+code, comments, classes, functions, and an estimated token count based on one
+token per four source characters. Base Stats is informational and never
 contributes to a threshold exit status.
 
 ---
@@ -225,7 +226,7 @@ Lower scores indicate better maintainability.
 
 ---
 
-## Architecture Stats
+## Architecture Health
 
 Reports each layer's size, outgoing dependencies, and architectural instability
 from Pymetrica's resolved internal dependency graph.
@@ -316,7 +317,7 @@ pymetrica cc
 pymetrica hv
 pymetrica po
 pymetrica mc
-pymetrica architecture-stats
+pymetrica architecture-health
 pymetrica run-all
 ```
 
@@ -330,7 +331,7 @@ Notes:
 
 * `DIR_PATH` defaults to the current directory
 * `run-all` supports `--long-report` for descriptive summaries and per-layer detail
-* `aloc`, `cc`, `hv`, `po`, `mc`, and `architecture-stats` always emit the descriptive report format
+* `aloc`, `cc`, `hv`, `po`, `mc`, and `architecture-health` always emit the descriptive report format
 * all parsing commands honor `[tool.pymetrica].exclude` patterns
 
 ---
@@ -488,7 +489,7 @@ registry. A typical programmatic workflow is:
 from pymetrica.codebase_parser import parse_codebase
 from pymetrica.metric_calculators import (
     AlocCalculator,
-    ArchitectureStatsCalculator,
+    ArchitectureHealthCalculator,
     BaseStatsCalculator,
     CCCalculator,
     HalsteadVolumeCalculator,
@@ -510,7 +511,7 @@ metrics = [
     HalsteadVolumeCalculator().calculate_metric(codebase),
     PrimitiveObsessionCalculator().calculate_metric(codebase),
     MaintainabilityCostCalculator().calculate_metric(codebase),
-    ArchitectureStatsCalculator().calculate_metric(codebase),
+    ArchitectureHealthCalculator().calculate_metric(codebase),
 ]
 
 report_generator = REPORTS_MAPPING["BASIC_TERMINAL"](metrics)

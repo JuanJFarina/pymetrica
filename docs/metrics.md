@@ -1,7 +1,7 @@
 # Metrics
 
 Pymetrica reports seven metrics today: `Base Stats`, `ALOC`, `CC`, `HV`,
-`Primitive Obsession`, `Maintainability Cost`, and `Architecture Stats`.
+`Primitive Obsession`, `Maintainability Cost`, and `Architecture Health`.
 
 In the default short report, Pymetrica prints only the top-level values returned
 by each metric. The long report adds descriptive summaries and, where
@@ -16,6 +16,8 @@ Base Stats exposes parser-level information about the resolved analysis root:
 - logical lines of code and logical lines per file
 - comment count and comment-to-LLOC ratio
 - class and function counts
+- estimated token count, calculated as one token per four source characters and
+  rounded up per Python file
 
 It is included in `run-all` and is also available through the dedicated
 `base-stats` command. Base Stats is informational, has an exit code of `0`, and
@@ -143,9 +145,9 @@ raw_line_cost = (hv_density * ((cc_density * 100) or 1)) / 20
 maintainability_cost = raw_line_cost + (lloc_number * 0.001)
 ```
 
-## Architecture Stats
+## Architecture Health
 
-Architecture Stats reports each layer's size, outgoing dependencies, and
+Architecture Health reports each layer's size, outgoing dependencies, and
 instability. Instability measures how much a layer depends on other layers
 relative to how much other layers depend on it.
 
@@ -183,7 +185,7 @@ That means:
 - ALOC, CC, HV, PO, and MC short reports omit their per-layer lists
 - PO short reports also omit raw counts and failure flags, leaving only the two
   percentage fields
-- Architecture Stats short output includes each layer's size, instability, and
+- Architecture Health short output includes each layer's size, instability, and
   dependency list
 
 Use `pymetrica run-all --long-report [DIR_PATH]` when you want the descriptive

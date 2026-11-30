@@ -15,6 +15,7 @@ class CodebaseStats(BaseModel):
     comment_lloc_ratio: StrRatio
     classes_number: NonNegativeInt
     functions_number: NonNegativeInt
+    estimated_k_tokens: NonNegativeInt
 
 
 class Codebase(CodebaseStats):

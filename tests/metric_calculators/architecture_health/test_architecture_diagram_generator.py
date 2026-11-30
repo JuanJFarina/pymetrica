@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from pymetrica.metric_calculators.architecture_stats.diagram_generator import (
+from pymetrica.metric_calculators.architecture_health.diagram_generator import (
     architecture_to_mermaid,
     create_diagram,
 )

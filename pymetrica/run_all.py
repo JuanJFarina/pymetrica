@@ -8,7 +8,7 @@ from pymetrica.utils.settings import update_config_from_pyproject
 
 from .metric_calculators import (
     AlocCalculator,
-    ArchitectureStatsCalculator,
+    ArchitectureHealthCalculator,
     BaseStatsCalculator,
     CCCalculator,
     HalsteadVolumeCalculator,
@@ -17,8 +17,8 @@ from .metric_calculators import (
 )
 
 base_stats_calculator: BaseStatsCalculator = BaseStatsCalculator()
-architecture_stats_calculator: ArchitectureStatsCalculator = (
-    ArchitectureStatsCalculator()
+architecture_health_calculator: ArchitectureHealthCalculator = (
+    ArchitectureHealthCalculator()
 )
 aloc_calculator: AlocCalculator = AlocCalculator()
 cc_calculator: CCCalculator = CCCalculator()
@@ -58,7 +58,7 @@ def run_all(
     metrics.append(hv_calculator.calculate_metric(codebase))
     metrics.append(po_calculator.calculate_metric(codebase))
     metrics.append(mc_calculator.calculate_metric(codebase))
-    metrics.append(architecture_stats_calculator.calculate_metric(codebase))
+    metrics.append(architecture_health_calculator.calculate_metric(codebase))
 
     report_generator = REPORTS_MAPPING[report_type](metrics)
 

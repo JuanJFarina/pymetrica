@@ -1,9 +1,9 @@
 from .abstract_lines_of_code import AlocCalculator, aloc
-from .architecture_stats import (
+from .architecture_health import (
     ArchitectureAnalysis,
-    ArchitectureStatsCalculator,
-    ArchitectureStatsResults,
-    architecture_stats,
+    ArchitectureHealthCalculator,
+    ArchitectureHealthResults,
+    architecture_health,
 )
 from .base_stats import BaseStatsCalculator, BaseStatsResults, base_stats
 from .cyclomatic_complexity import CCCalculator, cc
@@ -22,8 +22,8 @@ from .primitive_obsession import (
 __all__ = [
     "AlocCalculator",
     "ArchitectureAnalysis",
-    "ArchitectureStatsCalculator",
-    "ArchitectureStatsResults",
+    "ArchitectureHealthCalculator",
+    "ArchitectureHealthResults",
     "BaseStatsCalculator",
     "BaseStatsResults",
     "CCCalculator",
@@ -33,7 +33,7 @@ __all__ = [
     "PrimitiveObsessionCalculator",
     "PrimitiveObsessionResults",
     "aloc",
-    "architecture_stats",
+    "architecture_health",
     "base_stats",
     "cc",
     "hv",

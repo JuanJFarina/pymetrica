@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from pymetrica.metric_calculators.architecture_stats.graph_builder import (
+from pymetrica.metric_calculators.architecture_health.graph_builder import (
     get_node_dependencies,
 )
 from pymetrica.models import Code, Codebase

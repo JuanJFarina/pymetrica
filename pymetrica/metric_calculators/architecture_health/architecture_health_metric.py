@@ -6,14 +6,14 @@ from pymetrica.models import Metric, NonNegativeInt, Results
 from pymetrica.utils.settings import Config
 
 
-class LayerArchitectureStats(BaseModel):
+class LayerArchitectureHealth(BaseModel):
     size_klloc: float
     instability: float
     dependencies: list[str]
 
 
-class ArchitectureStatsResults(Results):
-    layers: dict[str, LayerArchitectureStats]
+class ArchitectureHealthResults(Results):
+    layers: dict[str, LayerArchitectureHealth]
 
     @property
     def dict_(self) -> dict[str, object]:
@@ -24,12 +24,12 @@ class ArchitectureStatsResults(Results):
         return json.dumps(self.dict_)
 
 
-class ArchitectureStatsMetric(Metric[ArchitectureStatsResults]):
+class ArchitectureHealthMetric(Metric[ArchitectureHealthResults]):
     exit_code: NonNegativeInt = 32
 
     @property
     def summary(self) -> str:
-        summary = "\nArchitecture Stats:\n"
+        summary = "\nArchitecture Health:\n"
         for layer, stats in self.results.layers.items():
             dependencies = ", ".join(stats.dependencies) or "none"
             summary += (

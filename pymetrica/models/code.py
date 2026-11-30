@@ -1,6 +1,7 @@
 from pydantic import BaseModel
 
 from .value_objects import NonNegativeInt, StrPath
+from pymetrica.utils import Config
 
 
 class Code(BaseModel):
@@ -16,6 +17,11 @@ class Code(BaseModel):
     hv_number: float | None = None
     all_primitives: int | None = None
     targeted_primitives: int | None = None
+
+    @property
+    def estimated_token_count(self) -> int:
+        code_length = len(self.code) or 1
+        return code_length // Config.characters_per_estimated_token
 
     @property
     def maintainability_cost(self) -> float:

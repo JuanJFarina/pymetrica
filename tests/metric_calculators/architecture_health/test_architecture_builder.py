@@ -1,6 +1,6 @@
 import pytest
 
-from pymetrica.metric_calculators.architecture_stats.architecture_builder import (
+from pymetrica.metric_calculators.architecture_health.architecture_builder import (
     from_graph_to_architecture,
 )
 from pymetrica.models import Component, Container, Dependency, Edge, Graph, Node

@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from pymetrica.metric_calculators.architecture_stats.graph_builder import (
+from pymetrica.metric_calculators.architecture_health.graph_builder import (
     filepath_to_module_name,
 )
 

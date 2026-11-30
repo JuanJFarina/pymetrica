@@ -27,6 +27,7 @@ def find_pyproject(directory: str) -> Path | None:
 
 
 class Configuration(BaseModel):
+    characters_per_estimated_token: int = 4
     aloc_fail_threshold: int = 30
     cc_fail_threshold: int = 7
     hv_fail_threshold: int = 30
