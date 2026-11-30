@@ -129,7 +129,7 @@ Cost failed. The maximum composite failure code is `63`.
 Parses the target codebase and prints parser-level statistics.
 
 ```bash
-pymetrica base-stats [--diagram] [DIR_PATH] [DIAGRAM_FILENAME]
+pymetrica base-stats [DIR_PATH]
 ```
 
 The output includes:
@@ -144,7 +144,7 @@ The output includes:
 - `comment_lloc_ratio`
 - `classes_number`
 - `functions_number`
-- `estimated_token_count`
+- `estimated_k_tokens`
 
 Base Stats always uses the descriptive terminal report and never contributes to
 a threshold exit status.
@@ -154,13 +154,7 @@ Examples:
 ```bash
 pymetrica base-stats
 pymetrica base-stats .
-pymetrica base-stats --diagram .
-pymetrica base-stats --diagram path/to/project architecture.mmd
 ```
-
-When `--diagram` is enabled without `DIAGRAM_FILENAME`, Pymetrica writes a file
-named `architecture_diagram_<UTC timestamp>.mmd`. Supply `DIR_PATH` before
-`DIAGRAM_FILENAME` when choosing a filename.
 
 ## Single-Metric Commands
 
@@ -224,10 +218,11 @@ pymetrica architecture-health [DIR_PATH] [--diagram] [--diagram-filename PATH] [
 
 Reports each layer's size, instability, and outgoing dependencies using the
 resolved architecture graph. With `--diagram`, it writes the Mermaid diagram
-to `<root>_YYYYMMDD_HH_MM.mmd`. Providing `--diagram-filename` also enables
-diagram generation, normalizes the filename to the `.mmd` extension, and
-overwrites an existing file with that name. `--max-container-levels` must be at
-least `1`, and `--group-deps-to-container` groups component dependencies by
+to `<root>_YYYYMMDD_HH_MM.mmd` in the current working directory. Providing
+`--diagram-filename` also enables diagram generation without requiring
+`--diagram`, normalizes the filename to the `.mmd` extension, and overwrites an
+existing file with that name. `--max-container-levels` defaults to `1` and must
+be at least `1`; `--group-deps-to-container` groups component dependencies by
 their target container. With `BASIC_HOOK`, it exits with `32` when a layer
 violates `[tool.pymetrica.allowed_layer_dependencies]`.
 

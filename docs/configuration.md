@@ -1,7 +1,7 @@
 # Configuration
 
-Pymetrica reads optional threshold and exclusion settings from
-`[tool.pymetrica]` in `pyproject.toml`.
+Pymetrica reads optional analysis, threshold, architecture, and exclusion
+settings from `[tool.pymetrica]` in `pyproject.toml`.
 
 ## Where Configuration Comes From
 
@@ -42,6 +42,7 @@ hv_fail_threshold = 30
 po_all_fail_threshold = 10
 po_targeted_fail_threshold = 2
 mc_fail_threshold = 25
+characters_per_estimated_token = 4
 exclude = ["generated/*", "vendor/*"]
 top_findings = 5
 
@@ -62,9 +63,15 @@ and `top_findings` defaults to `5`.
 | `po_all_fail_threshold` | `10` | `all_primitives_percent` greater than the threshold | `po`, `run-all` |
 | `po_targeted_fail_threshold` | `2` | `targeted_primitives_percent` greater than the threshold | `po`, `run-all` |
 | `mc_fail_threshold` | `25` | `maintainability_cost` greater than the threshold | `mc`, `run-all` |
+| `characters_per_estimated_token` | `4` | Source characters represented by one estimated token; must be greater than `0` | `base-stats`, `run-all` |
 | `allowed_layer_dependencies` | `{}` | Outgoing layer dependencies not present in the configured allowlist | `architecture-health`, `run-all` |
 | `exclude` | `[]` | Relative file paths matched with `fnmatch` | `run-all`, `base-stats`, `architecture-health`, `aloc`, `cc`, `hv`, `po`, `mc` |
 | `top_findings` | `5` | Number of worst files shown in threshold failure messages; `0` disables the lists | `aloc`, `cc`, `hv`, `po`, `mc`, `run-all` |
+
+Base Stats reports `estimated_k_tokens` as whole thousands. Pymetrica
+integer-divides each parsed file's source-character count by
+`characters_per_estimated_token`, sums the estimates, and truncates the total
+to thousands.
 
 ## Allowed Layer Dependencies
 
@@ -193,7 +200,7 @@ threshold-capable single-metric commands:
 ```yaml
 repos:
   - repo: https://github.com/JuanJFarina/pymetrica
-    rev: v1.6.0
+    rev: v1.7.0
     hooks:
       - id: pymetrica
       - id: pymetrica-mc

@@ -75,38 +75,25 @@ The central models are:
 - `MetricCalculator` and `ReportGenerator` as extension points
 
 `BaseStatsCalculator` exposes the `CodebaseStats` values as the first metric in
-`run-all`. It is informational and does not participate in threshold failures.
+`run-all`, including the aggregate `estimated_k_tokens` source-size estimate.
+It is informational and does not participate in threshold failures.
 
 See [API Reference](api.md) for the exported Python interfaces.
 
 ## Diagram Generation
 
-`base-stats` can generate Mermaid `.mmd` output:
+Architecture Health can generate a Mermaid diagram from the resolved module
+graph and container abstraction:
 
 ```bash
-pymetrica base-stats --diagram path/to/project architecture.mmd
+pymetrica architecture-health path/to/project --diagram
 ```
 
-The generated diagram groups components by top-level layer and adds edges for
-detected cross-layer dependencies. Its Python helper is
-`pymetrica.metric_calculators.base_stats.create_diagram`.
-
-Current behavior to know about:
-
-- the diagram writer skips root-level files as diagram components
-- components are top-level Python files inside each layer, plus immediate
-  subdirectories when a layer contains nested code
-- files whose names end in `__.py`, including `__init__.py`, are skipped by the
-  component-file check
-- dependency edges from nested files are collapsed to the immediate
-  subdirectory component
-- layer and component directory discovery skips `__pycache__` and hidden
-  directories
-- dependency edges are derived from `from ... import ...` statements
-- generated files start with a Mermaid initialization block that adjusts diagram
-  label styling
-- when no filename is provided, Pymetrica writes
-  `architecture_diagram_<UTC timestamp>.mmd`
+It writes `<root>_YYYYMMDD_HH_MM.mmd` in the current working directory.
+`--diagram-filename` chooses an output file, `--max-container-levels` controls
+nesting depth, and `--group-deps-to-container` projects component dependencies
+onto their target containers. Explicit filenames are normalized to `.mmd` and
+overwrite existing files.
 
 ## Reporting Model
 

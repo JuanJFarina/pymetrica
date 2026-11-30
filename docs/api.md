@@ -23,7 +23,6 @@ from pymetrica.metric_calculators import (
     MaintainabilityCostCalculator,
     PrimitiveObsessionCalculator,
 )
-from pymetrica.metric_calculators.base_stats import create_diagram
 from pymetrica.report_generators import REPORTS_MAPPING
 from pymetrica.utils.settings import update_config_from_pyproject
 
@@ -44,7 +43,13 @@ metrics = [
 report_generator = REPORTS_MAPPING["BASIC_TERMINAL"](metrics)
 print(report_generator.long_report().content)
 
-create_diagram(codebase, filename="architecture.mmd")
+ArchitectureHealthCalculator().analyze(
+    codebase,
+    generate_diagram=True,
+    max_container_levels=2,
+    group_deps_to_container=True,
+    diagram_filename="architecture_health.mmd",
+)
 ```
 
 CLI commands load configuration automatically. Library callers should invoke
@@ -78,8 +83,8 @@ validated aliases `StrPath`, `StrRatio`, and `NonNegativeInt`.
 ## Codebase Parser
 
 The `codebase_parser` package exposes `parse_codebase`, the main parser
-entrypoint. Diagram generation belongs to
-`pymetrica.metric_calculators.base_stats`.
+entrypoint. `ArchitectureHealthCalculator.analyze()` can build a resolved
+dependency graph and its nested-container diagram.
 
 ::: pymetrica.codebase_parser
 

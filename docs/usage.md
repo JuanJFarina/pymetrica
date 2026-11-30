@@ -73,6 +73,7 @@ root_folder_name: small_codebase
 folders_number: 0
 files_number: 1
 lloc_number: 40
+estimated_k_tokens: 0
 ...
 ----------------------------------------------------------------------------------------------------
 Metric: Abstract Lines Of Code
@@ -107,7 +108,7 @@ If you switch to a single-metric command such as `pymetrica cc path/to/project`,
 Pymetrica always prints the descriptive report format instead of this short
 compact layout.
 
-## Inspect Base Stats and Generate a Diagram
+## Inspect Base Stats
 
 If you want a parser-level overview before running the full metrics set, start
 with `base-stats`:
@@ -116,21 +117,29 @@ with `base-stats`:
 pymetrica base-stats
 ```
 
-Pass an explicit path when you want to inspect another project. To also write a
-Mermaid diagram file:
+Pass an explicit path when you want to inspect another project.
+
+## Generate an Architecture Health Diagram
+
+Use the resolved dependency graph when you need container depth and dependency
+grouping:
 
 ```bash
-pymetrica base-stats --diagram path/to/project architecture.mmd
+pymetrica architecture-health path/to/project --diagram
 ```
 
-When `--diagram` is set without a filename, Pymetrica writes
-`architecture_diagram_<UTC timestamp>.mmd` in the current working directory.
+This writes `<root>_YYYYMMDD_HH_MM.mmd` in the current working directory.
+`--diagram-filename PATH` enables generation by itself, normalizes `PATH` to a
+`.mmd` suffix, and overwrites an existing file. Use
+`--max-container-levels INTEGER` and `--group-deps-to-container` to control the
+diagram structure.
 
 ## Understand the Main Output Areas
 
 `run-all` exposes Base Stats and six code-quality metrics:
 
-- `Base Stats` for parser-level structure and source counts.
+- `Base Stats` for parser-level structure, source counts, and estimated token
+  size in whole thousands.
 - `ALOC` for abstraction-heavy lines and unused concrete class bodies.
 - `CC` for cyclomatic complexity.
 - `HV` for Halstead volume.

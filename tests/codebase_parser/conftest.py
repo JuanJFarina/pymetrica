@@ -42,6 +42,7 @@ def expected_small_codebase(small_codebase_files: list[Code]) -> Codebase:
         comment_lloc_ratio="1:40.0",
         classes_number=1,
         functions_number=5,
+        estimated_k_tokens=0,
         layers={},
         root_files=small_codebase_files,
     )
@@ -145,48 +146,7 @@ def expected_big_codebase(
         comment_lloc_ratio="0:39.0",
         classes_number=2,
         functions_number=3,
+        estimated_k_tokens=0,
         layers=big_codebase_layers,
         root_files=big_codebase_root_files,
     )
-
-
-@pytest.fixture
-def small_codebase_diagram() -> str:
-    return """%%{init: {"themeCSS": ".cluster rect { stroke-width: 4px !important;} .edgeLabel {font-size: 30px;} .cluster-label {font-size: 20px !important;}"}}%%
-
-
-graph TD
-
-  subgraph /workspaces/pymetrica/tests/sample_codebases/small_codebase
-
-  end
-
-"""
-
-
-@pytest.fixture
-def big_codebase_diagram() -> str:
-    return """%%{init: {"themeCSS": ".cluster rect { stroke-width: 4px !important;} .edgeLabel {font-size: 30px;} .cluster-label {font-size: 20px !important;}"}}%%
-
-
-graph TD
-
-  subgraph exception_handlers
-
-    exception_handlers/codebase_exception.py
-
-  end
-
-  subgraph middlewares
-
-    middlewares/logging_middleware.py
-
-  end
-
-  subgraph routes
-
-    routes/routes.py
-
-  end
-
-"""

@@ -16,8 +16,9 @@ Base Stats exposes parser-level information about the resolved analysis root:
 - logical lines of code and logical lines per file
 - comment count and comment-to-LLOC ratio
 - class and function counts
-- estimated token count, calculated as one token per four source characters and
-  rounded up per Python file
+- `estimated_k_tokens`, calculated by integer-dividing each parsed Python
+  file's source-character count by `characters_per_estimated_token` (default
+  `4`), summing those estimates, and truncating to whole thousands
 
 It is included in `run-all` and is also available through the dedicated
 `base-stats` command. Base Stats is informational, has an exit code of `0`, and
@@ -172,6 +173,10 @@ Important implementation details:
 - `[tool.pymetrica.allowed_layer_dependencies]` can constrain each layer's
   permitted outgoing dependencies; violations fail `BASIC_HOOK` with code `32`
 
+The `architecture-health` command can also write the resolved graph as a
+Mermaid diagram. See the [CLI reference](cli.md#architecture-health) for its
+filename, depth, and dependency-grouping options.
+
 ## Short Report vs Long Report
 
 The short report is optimized for compact terminal output. It prints only the
@@ -192,6 +197,6 @@ Use `pymetrica run-all --long-report [DIR_PATH]` when you want the descriptive
 summaries and per-layer breakdowns. If omitted, `DIR_PATH` defaults to the
 current directory.
 
-The individual `aloc`, `cc`, `hv`, `po`, and `mc` commands already use the
-descriptive report format because they operate on one metric at a time. They do
-not expose a separate `--long-report` switch.
+The individual `aloc`, `cc`, `hv`, `po`, `mc`, and `architecture-health`
+commands already use the descriptive report format because they operate on one
+metric at a time. They do not expose a separate `--long-report` switch.

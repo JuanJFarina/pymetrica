@@ -1,7 +1,8 @@
 from pydantic import BaseModel
 
-from .value_objects import NonNegativeInt, StrPath
 from pymetrica.utils import Config
+
+from .value_objects import NonNegativeInt, StrPath
 
 
 class Code(BaseModel):

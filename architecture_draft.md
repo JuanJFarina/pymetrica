@@ -25,7 +25,7 @@ flowchart TD
         BasicReport["Basic terminal report"]
         HookReport["Basic hook report"]
         JsonReport["JSON report"]
-        Diagram["Mermaid diagram output"]
+        HealthDiagram["Architecture Health Mermaid diagram"]
     end
 
     CLIParser --> DirReader
@@ -51,7 +51,7 @@ flowchart TD
     ReportGen --> BasicReport
     ReportGen --> HookReport
     ReportGen --> JsonReport
-    Codebase --> Diagram
+    ArchitectureHealth --> HealthDiagram
 
     %% Notes attached to nodes
     DirReader --- NoteCodebase

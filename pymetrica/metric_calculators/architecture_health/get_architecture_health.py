@@ -3,6 +3,8 @@ from pathlib import Path
 
 import click
 
+# The Click callback receives one parameter for each user-facing option.
+# pylint: disable=too-many-arguments,too-many-positional-arguments
 from pymetrica.codebase_parser import parse_codebase
 from pymetrica.report_generators import REPORTS_MAPPING
 from pymetrica.utils import run_profiler

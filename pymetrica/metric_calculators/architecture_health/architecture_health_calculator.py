@@ -56,7 +56,7 @@ class ArchitectureHealthCalculator(MetricCalculator[ArchitectureHealthResults]):
             diagram=diagram,
         )
 
-    def _calculate_metric(
+    def _calculate_metric(  # pylint: disable=too-many-locals
         self,
         codebase: Codebase,
         graph: Graph,

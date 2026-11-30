@@ -54,6 +54,7 @@ root_folder_name: project
 folders_number: 0
 files_number: 1
 lloc_number: 40
+estimated_k_tokens: 0
 ...
 ----------------------------------------------------------------------------------------------------
 Metric: Abstract Lines Of Code
@@ -149,9 +150,11 @@ metrics.
 ## Base Stats
 
 Summarizes the resolved analysis root, folder and file counts, logical lines of
-code, comments, classes, functions, and an estimated token count based on one
-token per four source characters. Base Stats is informational and never
-contributes to a threshold exit status.
+code, comments, classes, functions, and estimated whole thousands of tokens.
+The estimate divides each Python file's source-character count by
+`characters_per_estimated_token` (default `4`), sums the results, and truncates
+to whole thousands. Base Stats is informational and never contributes to a
+threshold exit status.
 
 ---
 
@@ -366,7 +369,8 @@ root.
 Built-in threshold defaults are active: `30` for ALOC, `7` for CC, `30` for
 HV, `10` for all primitives, `2` for targeted primitives, and `25` for MC.
 Set a threshold to `0` to disable failure gating for that metric. `exclude`
-defaults to an empty list, and `top_findings` defaults to `5`.
+defaults to an empty list, `top_findings` defaults to `5`, and
+`characters_per_estimated_token` defaults to `4`.
 
 Important details:
 
@@ -379,7 +383,7 @@ Important details:
 * `cc_fail_threshold` fails when `lloc_per_cc` falls below the configured value
 * `run-all` combines threshold failures with exit-code weights `1` for ALOC,
   `2` for CC, `4` for HV, `8` for MC, `16` for PO, and `32` for Architecture
-  Stats dependency violations
+  Health dependency violations
 * `allowed_layer_dependencies` is an allowlist; omitted layers are unrestricted,
   while an empty list permits no outgoing layer dependencies
 * single-metric commands using `BASIC_HOOK` return their metric-specific exit
@@ -391,7 +395,7 @@ Pymetrica also publishes `pre-commit` hooks:
 ```yaml
 repos:
   - repo: https://github.com/JuanJFarina/pymetrica
-    rev: v1.6.0
+    rev: v1.7.0
     hooks:
       - id: pymetrica
       - id: pymetrica-mc
@@ -496,7 +500,6 @@ from pymetrica.metric_calculators import (
     MaintainabilityCostCalculator,
     PrimitiveObsessionCalculator,
 )
-from pymetrica.metric_calculators.base_stats import create_diagram
 from pymetrica.report_generators import REPORTS_MAPPING
 from pymetrica.utils.settings import update_config_from_pyproject
 
@@ -517,7 +520,11 @@ metrics = [
 report_generator = REPORTS_MAPPING["BASIC_TERMINAL"](metrics)
 print(report_generator.long_report().content)
 
-create_diagram(codebase, filename="architecture.mmd")
+ArchitectureHealthCalculator().analyze(
+    codebase,
+    generate_diagram=True,
+    diagram_filename="architecture.mmd",
+)
 ```
 
 The CLI loads project configuration automatically. Library callers should call
@@ -528,20 +535,26 @@ target project's thresholds and exclusion patterns.
 
 # Architecture Diagram Generation
 
-Pymetrica can generate **Mermaid diagrams** representing the layered architecture of a codebase.
+Pymetrica can generate **Mermaid diagrams** from the resolved Architecture
+Health dependency graph:
 
 ```
-pymetrica base-stats --diagram path/to/project
+pymetrica architecture-health path/to/project --diagram
 ```
 
-This creates a `.mmd` file that can be rendered using:
+`architecture-health --diagram` writes
+`<root>_YYYYMMDD_HH_MM.mmd` in the current working directory. Use
+`--diagram-filename`, `--max-container-levels`, and
+`--group-deps-to-container` to customize its output. An explicit filename is
+normalized to `.mmd` and overwritten if it already exists.
+
+The generated `.mmd` files can be rendered using:
 
 * Mermaid Live Editor
 * VSCode Mermaid extensions
 * documentation pipelines
 
-The diagram focuses on top-level layers and components. Root-level files are
-omitted, and `__init__.py`-style files are not emitted as components.
+The diagram uses the resolved module graph and supports nested containers.
 
 ---
 
