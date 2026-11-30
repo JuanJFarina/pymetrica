@@ -6,6 +6,8 @@
 
 ### Feature
 
+* feat(code): add token size ([`c9ea99d`](https://github.com/JuanJFarina/pymetrica/commit/c9ea99d74142f4a9864716ebedafd325dacbfe49))
+
 * feat(code): add architecture stats and dependencies constraints ([`1f6b2d3`](https://github.com/JuanJFarina/pymetrica/commit/1f6b2d3e5e61a5420a291c127d9ec8a44cd1b8f0))
 
 * feat(code): add component size to architecture stats ([`bdcba6f`](https://github.com/JuanJFarina/pymetrica/commit/bdcba6f2cec0cd54714ae4f9961ac2ff2a9d5a5c))
@@ -13,6 +15,8 @@
 * feat(code): implement architecture status metric calculator with graph and diagram generation ([`b2f6316`](https://github.com/JuanJFarina/pymetrica/commit/b2f631668b4f394b4c1e4acff52a5a4c2d8c8b05))
 
 ### Fix
+
+* fix(config): update docs and configs ([`5abc7c7`](https://github.com/JuanJFarina/pymetrica/commit/5abc7c77623b19e037d1a0dcf4a31cd7b4003f1c))
 
 * fix(config): restore condition and ignore type warning ([`21c47d7`](https://github.com/JuanJFarina/pymetrica/commit/21c47d7d7571c35aeee9a647a85e5e5eb3035b7f))
 
