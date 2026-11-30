@@ -50,6 +50,7 @@ readme = { file = ["README.md"], content-type = "text/markdown" }
 
 [tool.setuptools.packages.find]
 where = ["."]
+include = ["pymetrica*"]
 
 [tool.setuptools-pipfile]
 
@@ -78,7 +79,6 @@ fail-under = 10
 jobs = 4
 limit-inference-results = 100
 py-version = "3.10"
-suggestion-mode = true
 
 [tool.pylint."messages control"]
 disable = [
@@ -110,4 +110,14 @@ minor_tags = ["feat"]
 patch_tags = ["fix"]
 
 [tool.pymetrica]
+characters_per_estimated_token = 4
+cc_fail_threshold = 6
+mc_fail_threshold = 26
 exclude = ["playground/*"]
+
+[tool.pymetrica.allowed_layer_dependencies]
+codebase_parser = ["models", "utils"]
+metric_calculators = ["codebase_parser", "models", "utils", "report_generators"]
+models = ["utils"]
+report_generators = ["models", "utils"]
+utils = []

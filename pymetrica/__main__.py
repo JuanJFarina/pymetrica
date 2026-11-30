@@ -2,10 +2,10 @@ import click
 
 from pymetrica.metric_calculators import (
     aloc,
+    architecture_health,
     base_stats,
     cc,
     hv,
-    li,
     mc,
     po,
 )
@@ -25,8 +25,8 @@ main.add_command(aloc)
 main.add_command(cc)
 main.add_command(hv)
 main.add_command(mc)
-main.add_command(li)
 main.add_command(po)
+main.add_command(architecture_health)
 
 if __name__ == "__main__":
     main()

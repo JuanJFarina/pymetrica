@@ -93,6 +93,40 @@ jobs:
           sleep 30
           exit 1
 
+      - name: Update Architecture Diagrams
+        run: |
+          pip install -e .
+
+          pymetrica architecture-health . \
+            --diagram-filename architecture_diagrams/layer_architecture.mmd \
+            --max-container-levels 1
+
+          pymetrica architecture-health . \
+            --diagram-filename architecture_diagrams/high_level_architecture.mmd \
+            --max-container-levels 2 \
+            --group-deps-to-container
+
+          pymetrica architecture-health . \
+            --diagram-filename architecture_diagrams/low_level_architecture.mmd \
+            --max-container-levels 10
+
+          differences=$(git status --porcelain -- architecture_diagrams)
+
+          if [ -z "$differences" ]; then
+            echo "No changes needed"
+            exit 0
+          fi
+
+          echo "::error::The architecture diagrams are outdated"
+          echo "$differences"
+
+          git add architecture_diagrams
+          git commit -m "chore(docs): update architecture diagrams"
+          git push
+
+          sleep 30
+          exit 1
+
   test:
     runs-on: ubuntu-latest
 

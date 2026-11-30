@@ -2,6 +2,47 @@
 
 
 
+## v1.7.0 (2026-11-30)
+
+### Feature
+
+* feat(ci): add diagram generation and auto commit to github workflow ([`5d34944`](https://github.com/JuanJFarina/pymetrica/commit/5d34944814c294466a330e4d7c25e43f9ff7fe3a))
+
+* feat(code): add token size ([`c9ea99d`](https://github.com/JuanJFarina/pymetrica/commit/c9ea99d74142f4a9864716ebedafd325dacbfe49))
+
+* feat(code): add architecture stats and dependencies constraints ([`1f6b2d3`](https://github.com/JuanJFarina/pymetrica/commit/1f6b2d3e5e61a5420a291c127d9ec8a44cd1b8f0))
+
+* feat(code): add component size to architecture stats ([`bdcba6f`](https://github.com/JuanJFarina/pymetrica/commit/bdcba6f2cec0cd54714ae4f9961ac2ff2a9d5a5c))
+
+* feat(code): implement architecture status metric calculator with graph and diagram generation ([`b2f6316`](https://github.com/JuanJFarina/pymetrica/commit/b2f631668b4f394b4c1e4acff52a5a4c2d8c8b05))
+
+### Fix
+
+* fix(config): update docs and configs ([`5abc7c7`](https://github.com/JuanJFarina/pymetrica/commit/5abc7c77623b19e037d1a0dcf4a31cd7b4003f1c))
+
+* fix(config): restore condition and ignore type warning ([`21c47d7`](https://github.com/JuanJFarina/pymetrica/commit/21c47d7d7571c35aeee9a647a85e5e5eb3035b7f))
+
+* fix(config): solve lint issue ([`0d78066`](https://github.com/JuanJFarina/pymetrica/commit/0d780664e077361252692e1b4ffbc78a5452ed73))
+
+* fix(config): remote long module log ([`0b19165`](https://github.com/JuanJFarina/pymetrica/commit/0b1916569ba4d95aad2dc7bc15274b3f042a8a48))
+
+* fix(config): small tweaks ([`244b4a9`](https://github.com/JuanJFarina/pymetrica/commit/244b4a95ebdcf5e175a68c1f6812eb980849384f))
+
+* fix(code): catch unicode decode error in file text reading ([`f9212cf`](https://github.com/JuanJFarina/pymetrica/commit/f9212cfd9ee265ad2f43ec0923b14003d7393dec))
+
+* fix(config): make the flowchart tb instead of lr ([`e729501`](https://github.com/JuanJFarina/pymetrica/commit/e72950185f97f02f6c44b4a601a76b5e8d6aa066))
+
+### Unknown
+
+* implement architecture depth and deps grouping with hashing ([`5260a49`](https://github.com/JuanJFarina/pymetrica/commit/5260a49e3942599d82d34198733c0de5d6b8fd12))
+
+* fix ruff format ([`d42edf3`](https://github.com/JuanJFarina/pymetrica/commit/d42edf378886b408242bf92a832d218942ab42aa))
+
+* fix lint issues ([`19f28a7`](https://github.com/JuanJFarina/pymetrica/commit/19f28a7163ca763f7aa5ac0d80231d62a6ec23a3))
+
+* re-trigger pr ([`0bbdbf7`](https://github.com/JuanJFarina/pymetrica/commit/0bbdbf72c39e0ed1002abf1a9a3849d05461ea3c))
+
+
 ## v1.6.0 (2026-07-30)
 
 ### Feature

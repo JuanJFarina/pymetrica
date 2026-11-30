@@ -17,7 +17,7 @@ flowchart TD
         HV["Halstead Volume"]
         PO["Primitive Obsession"]
         MC["Maintainability Cost"]
-        LI["Instability"]
+        ArchitectureHealth["Architecture Health"]
     end
 
     subgraph "Reporting Layer"
@@ -25,7 +25,7 @@ flowchart TD
         BasicReport["Basic terminal report"]
         HookReport["Basic hook report"]
         JsonReport["JSON report"]
-        Diagram["Mermaid diagram output"]
+        HealthDiagram["Architecture Health Mermaid diagram"]
     end
 
     CLIParser --> DirReader
@@ -38,7 +38,7 @@ flowchart TD
     MetricsCalc --> HV
     MetricsCalc --> PO
     MetricsCalc --> MC
-    MetricsCalc --> LI
+    MetricsCalc --> ArchitectureHealth
 
     BaseStats --> ReportGen
     ALOC --> ReportGen
@@ -46,19 +46,19 @@ flowchart TD
     HV --> ReportGen
     PO --> ReportGen
     MC --> ReportGen
-    LI --> ReportGen
+    ArchitectureHealth --> ReportGen
 
     ReportGen --> BasicReport
     ReportGen --> HookReport
     ReportGen --> JsonReport
-    Codebase --> Diagram
+    ArchitectureHealth --> HealthDiagram
 
     %% Notes attached to nodes
     DirReader --- NoteCodebase
     NoteCodebase["Note: Builds a Codebase with root files, top-level layers, and parser stats."]
 
     MetricsCalc --- NoteMetric
-    NoteMetric["Note: Produces Metric objects for Base Stats, ALOC, CC, HV, PO, MC, and instability."]
+    NoteMetric["Note: Produces Metric objects for Base Stats, ALOC, CC, HV, PO, MC, and Architecture Health."]
 
     ReportGen --- NoteReport
     NoteReport["Note: BASIC_TERMINAL, BASIC_HOOK, and JSON are bundled report backends today."]

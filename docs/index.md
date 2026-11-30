@@ -11,13 +11,14 @@ and coupling.
 
 - Run Base Stats and all six code-quality metrics with `pymetrica run-all`.
 - Inspect parser and codebase statistics with `pymetrica base-stats`.
-- Generate Mermaid `.mmd` dependency diagrams for a codebase.
+- Generate Mermaid `.mmd` diagrams from the resolved dependency view with
+  `architecture-health --diagram`.
 - Fail CI with the `BASIC_HOOK` report backend and configurable thresholds from
   `pyproject.toml`.
 - Produce machine-readable output with the `JSON` report backend.
 - Reuse the parser and metric calculators directly from Python.
 - Install bundled `pre-commit` hooks for automated metric checks.
-- Drill into individual metrics such as ALOC, CC, HV, PO, MC, and instability.
+- Drill into individual metrics such as ALOC, CC, HV, PO, MC, and Architecture Health.
 
 ## Quick Start
 

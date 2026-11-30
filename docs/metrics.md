@@ -1,7 +1,7 @@
 # Metrics
 
 Pymetrica reports seven metrics today: `Base Stats`, `ALOC`, `CC`, `HV`,
-`Primitive Obsession`, `Maintainability Cost`, and `Instability`.
+`Primitive Obsession`, `Maintainability Cost`, and `Architecture Health`.
 
 In the default short report, Pymetrica prints only the top-level values returned
 by each metric. The long report adds descriptive summaries and, where
@@ -16,6 +16,9 @@ Base Stats exposes parser-level information about the resolved analysis root:
 - logical lines of code and logical lines per file
 - comment count and comment-to-LLOC ratio
 - class and function counts
+- `estimated_k_tokens`, calculated by integer-dividing each parsed Python
+  file's source-character count by `characters_per_estimated_token` (default
+  `4`), summing those estimates, and truncating to whole thousands
 
 It is included in `run-all` and is also available through the dedicated
 `base-stats` command. Base Stats is informational, has an exit code of `0`, and
@@ -143,10 +146,11 @@ raw_line_cost = (hv_density * ((cc_density * 100) or 1)) / 20
 maintainability_cost = raw_line_cost + (lloc_number * 0.001)
 ```
 
-## Instability
+## Architecture Health
 
-Instability measures how much a layer depends on other layers relative to how
-much other layers depend on it.
+Architecture Health reports each layer's size, outgoing dependencies, and
+instability. Instability measures how much a layer depends on other layers
+relative to how much other layers depend on it.
 
 Pymetrica uses the classic ratio:
 
@@ -161,10 +165,17 @@ Interpretation:
 
 Important implementation details:
 
-- instability is calculated per layer
+- dependencies are resolved through the internal module dependency graph
+- instability is calculated per layer from cross-layer graph edges
 - files at the codebase root are reported under a synthetic `root` layer
-- the current dependency analysis is driven by `from ... import ...` statements
-  between layers
+- both `import` and `from ... import ...` statements are supported, including
+  relative imports and package re-exports
+- `[tool.pymetrica.allowed_layer_dependencies]` can constrain each layer's
+  permitted outgoing dependencies; violations fail `BASIC_HOOK` with code `32`
+
+The `architecture-health` command can also write the resolved graph as a
+Mermaid diagram. See the [CLI reference](cli.md#architecture-health) for its
+filename, depth, and dependency-grouping options.
 
 ## Short Report vs Long Report
 
@@ -179,13 +190,13 @@ That means:
 - ALOC, CC, HV, PO, and MC short reports omit their per-layer lists
 - PO short reports also omit raw counts and failure flags, leaving only the two
   percentage fields
-- instability short output already includes the layer map, because its result is
-  itself a dictionary of layer names to scores
+- Architecture Health short output includes each layer's size, instability, and
+  dependency list
 
 Use `pymetrica run-all --long-report [DIR_PATH]` when you want the descriptive
 summaries and per-layer breakdowns. If omitted, `DIR_PATH` defaults to the
 current directory.
 
-The individual `aloc`, `cc`, `hv`, `po`, and `mc` commands already use the
-descriptive report format because they operate on one metric at a time. They do
-not expose a separate `--long-report` switch.
+The individual `aloc`, `cc`, `hv`, `po`, `mc`, and `architecture-health`
+commands already use the descriptive report format because they operate on one
+metric at a time. They do not expose a separate `--long-report` switch.

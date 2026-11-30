@@ -22,5 +22,6 @@ class BaseStatsCalculator(MetricCalculator[BaseStatsResults]):
                 comment_lloc_ratio=codebase.comment_lloc_ratio,
                 classes_number=codebase.classes_number,
                 functions_number=codebase.functions_number,
+                estimated_k_tokens=codebase.estimated_k_tokens,
             ),
         )

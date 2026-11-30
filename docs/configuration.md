@@ -1,7 +1,7 @@
 # Configuration
 
-Pymetrica reads optional threshold and exclusion settings from
-`[tool.pymetrica]` in `pyproject.toml`.
+Pymetrica reads optional analysis, threshold, architecture, and exclusion
+settings from `[tool.pymetrica]` in `pyproject.toml`.
 
 ## Where Configuration Comes From
 
@@ -42,8 +42,13 @@ hv_fail_threshold = 30
 po_all_fail_threshold = 10
 po_targeted_fail_threshold = 2
 mc_fail_threshold = 25
+characters_per_estimated_token = 4
 exclude = ["generated/*", "vendor/*"]
 top_findings = 5
+
+[tool.pymetrica.allowed_layer_dependencies]
+api = ["services", "utils"]
+services = ["repositories", "models"]
 ```
 
 Thresholds are positive by default. Set a threshold to `0` when you want to
@@ -58,8 +63,24 @@ and `top_findings` defaults to `5`.
 | `po_all_fail_threshold` | `10` | `all_primitives_percent` greater than the threshold | `po`, `run-all` |
 | `po_targeted_fail_threshold` | `2` | `targeted_primitives_percent` greater than the threshold | `po`, `run-all` |
 | `mc_fail_threshold` | `25` | `maintainability_cost` greater than the threshold | `mc`, `run-all` |
-| `exclude` | `[]` | Relative file paths matched with `fnmatch` | `run-all`, `base-stats`, `aloc`, `cc`, `hv`, `po`, `mc`, `li` |
+| `characters_per_estimated_token` | `4` | Source characters represented by one estimated token; must be greater than `0` | `base-stats`, `run-all` |
+| `allowed_layer_dependencies` | `{}` | Outgoing layer dependencies not present in the configured allowlist | `architecture-health`, `run-all` |
+| `exclude` | `[]` | Relative file paths matched with `fnmatch` | `run-all`, `base-stats`, `architecture-health`, `aloc`, `cc`, `hv`, `po`, `mc` |
 | `top_findings` | `5` | Number of worst files shown in threshold failure messages; `0` disables the lists | `aloc`, `cc`, `hv`, `po`, `mc`, `run-all` |
+
+Base Stats reports `estimated_k_tokens` as whole thousands. Pymetrica
+integer-divides each parsed file's source-character count by
+`characters_per_estimated_token`, sums the estimates, and truncates the total
+to thousands.
+
+## Allowed Layer Dependencies
+
+`allowed_layer_dependencies` is an allowlist keyed by source layer. Layers not
+listed remain unrestricted. An empty list permits no outgoing dependencies for
+that layer. Pymetrica fails Architecture Health when a constrained layer depends
+on any layer absent from its allowlist.
+
+The synthetic layer for files at the analysis root is named `root`.
 
 ## Exclude Patterns
 
@@ -95,14 +116,14 @@ default `BASIC_TERMINAL` backend prints values and exits with `0`.
 - `4` for HV
 - `8` for Maintainability Cost
 - `16` for Primitive Obsession
+- `32` for Architecture Health dependency violations
 
 If more than one threshold fails, the exit code is the sum of the matching
 values. For example:
 
 - `5` means ALOC and HV failed.
 - `24` means Primitive Obsession and Maintainability Cost failed.
-
-Instability is always computed, but it is not threshold-gated.
+- `40` means Architecture Health and Maintainability Cost failed.
 
 ### Single-Metric Commands
 
@@ -114,8 +135,7 @@ when their own positive threshold fails:
 - `hv`: `4`
 - `mc`: `8`
 - `po`: `16`
-
-The `li` command does not currently support a threshold setting.
+- `architecture-health`: `32` when an allowed-dependency constraint is violated
 
 ## Report Type
 
@@ -142,7 +162,7 @@ difference between short and long reports.
 `-a` / `--audit` is a CLI flag, not a `pyproject.toml` setting. It requests top
 findings and metric guidance regardless of threshold values. It is available on
 `run-all`, `aloc`, `cc`, `hv`, `po`, and `mc`. It is not exposed by `status`,
-`base-stats`, or `li`.
+`base-stats`, or `architecture-health`.
 
 Audit mode affects report content:
 
@@ -180,7 +200,7 @@ threshold-capable single-metric commands:
 ```yaml
 repos:
   - repo: https://github.com/JuanJFarina/pymetrica
-    rev: v1.6.0
+    rev: v1.7.0
     hooks:
       - id: pymetrica
       - id: pymetrica-mc

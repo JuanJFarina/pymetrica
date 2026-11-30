@@ -15,6 +15,7 @@ class CodebaseStats(BaseModel):
     comment_lloc_ratio: StrRatio
     classes_number: NonNegativeInt
     functions_number: NonNegativeInt
+    estimated_k_tokens: NonNegativeInt
 
 
 class Codebase(CodebaseStats):
@@ -25,4 +26,10 @@ class Codebase(CodebaseStats):
     def files(self) -> list[Code]:
         return self.root_files + [
             file for layer in self.layers.values() for file in layer
+        ]
+
+    @property
+    def non_init_files(self) -> list[Code]:
+        return [
+            file for file in self.files if not file.filepath.endswith("__init__.py")
         ]

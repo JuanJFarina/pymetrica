@@ -18,6 +18,7 @@ def test_calculate_base_stats(codebase: Codebase) -> None:
         "comment_lloc_ratio": codebase.comment_lloc_ratio,
         "classes_number": codebase.classes_number,
         "functions_number": codebase.functions_number,
+        "estimated_k_tokens": codebase.estimated_k_tokens,
     }
     assert json.loads(metric.results.json_) == metric.results.dict_
     assert metric.exit_code == 0

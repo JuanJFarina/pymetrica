@@ -17,6 +17,7 @@ class BaseStatsResults(Results, CodebaseStats):
             "comment_lloc_ratio": self.comment_lloc_ratio,
             "classes_number": self.classes_number,
             "functions_number": self.functions_number,
+            "estimated_k_tokens": self.estimated_k_tokens,
         }
 
     @property
