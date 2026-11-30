@@ -1,0 +1,252 @@
+%%{init: {"themeCSS": ".cluster rect { stroke-width: 4px !important;} .edgeLabel {font-size: 30px;} .cluster-label {font-size: 20px !important;}"}}%%
+
+flowchart TB
+    subgraph container_0["pymetrica"]
+        direction TB
+        component_8a02639861b17030["__main__ (0.0k)"]
+        component_50474a77924c7ea9["run_all (0.1k)"]
+        component_451d21747f1d28e5["status (0.0k)"]
+        subgraph container_1["codebase_parser"]
+            direction TB
+            component_a19d51582afe3689["codebase_parser (0.1k)"]
+        end
+        subgraph container_2["metric_calculators"]
+            direction TB
+            subgraph container_3["abstract_lines_of_code"]
+                direction TB
+                component_4065df324dac9b59["aloc_calculator (0.1k)"]
+                component_632c571dfbeae3dd["aloc_metric (0.0k)"]
+                component_072c12865daf10f4["first_pass (0.1k)"]
+                component_6219a78cfd8dfdc9["get_aloc (0.0k)"]
+                component_fe148d56b8f82a54["second_pass (0.0k)"]
+            end
+            subgraph container_4["architecture_health"]
+                direction TB
+                component_75c504c9be04697c["architecture_builder (0.2k)"]
+                component_f4d6cede0a764463["architecture_health_calculator (0.1k)"]
+                component_61b23765d2b85b6b["architecture_health_metric (0.1k)"]
+                component_4bee90ed11716267["diagram_generator (0.1k)"]
+                component_b7f29f690c59e7d4["get_architecture_health (0.1k)"]
+                component_f6c0c128f03156d2["graph_builder (0.2k)"]
+            end
+            subgraph container_5["base_stats"]
+                direction TB
+                component_98d7e27cd63e6fec["base_stats_calculator (0.0k)"]
+                component_44ffb00b9989d267["base_stats_metric (0.0k)"]
+                component_61409521ff1894ea["get_base_stats (0.0k)"]
+            end
+            subgraph container_6["cyclomatic_complexity"]
+                direction TB
+                component_044205d0a48a015e["cc_calculator (0.1k)"]
+                component_934278162819b9a6["cc_metric (0.0k)"]
+                component_ce55c4fd0e287db1["cc_visitor (0.1k)"]
+                component_1781ac4cd86b26c8["get_cc (0.0k)"]
+            end
+            subgraph container_7["halstead_volume"]
+                direction TB
+                component_d47c1defcbc2c5c5["get_hv (0.0k)"]
+                component_e09dcca20929d21b["hv_calculator (0.1k)"]
+                component_263691c198461511["hv_metric (0.0k)"]
+                component_8b05e2922fc7d37b["hv_visitor (0.0k)"]
+            end
+            subgraph container_8["maintainability_cost"]
+                direction TB
+                component_77f87846fca83437["get_mc (0.0k)"]
+                component_d14593a22f2cda3a["mc_calculator (0.1k)"]
+                component_577132539b678221["mc_metric (0.1k)"]
+            end
+            subgraph container_9["primitive_obsession"]
+                direction TB
+                component_14c18eb81d00fa51["get_po (0.0k)"]
+                component_a87b78c88caabccb["po_calculator (0.1k)"]
+                component_d7353d2ec0c8494c["po_metric (0.1k)"]
+                component_1991bffe52b628e2["po_visitor (0.1k)"]
+            end
+        end
+        subgraph container_10["models"]
+            direction TB
+            component_0470f1a0dd755364["abstractions (0.0k)"]
+            component_f2b6638f100c441c["code (0.0k)"]
+            component_7a349b8bf946dcf4["codebase (0.0k)"]
+            component_42576e4251dca80a["graph (0.0k)"]
+            component_f05a35c800b73da6["metric (0.0k)"]
+            component_f5f2b6122a3c7236["metric_calculator (0.0k)"]
+            component_85093e6ad272b050["report_generator (0.0k)"]
+            component_e280a711a544f4a9["value_objects (0.0k)"]
+        end
+        subgraph container_11["report_generators"]
+            direction TB
+            component_76803e45fd5b9dc2["basic_hook_report (0.0k)"]
+            component_70168bc900946c83["basic_terminal_report (0.0k)"]
+            component_3a11cc67fcf303cc["json_report (0.0k)"]
+            component_d2dc08c1943dc808["reports_mapping (0.0k)"]
+        end
+        subgraph container_12["utils"]
+            direction TB
+            component_3052c578ff87c120["is_comment (0.0k)"]
+            component_fedac7a20dcc0999["is_lloc (0.0k)"]
+            component_e42fb421c723b80c["logging (0.0k)"]
+            component_a093f1767f5fbcf2["profiler (0.0k)"]
+            component_07b61a273b634985["settings (0.1k)"]
+        end
+    end
+    component_8a02639861b17030 -->|1| component_6219a78cfd8dfdc9
+    component_8a02639861b17030 -->|1| component_b7f29f690c59e7d4
+    component_8a02639861b17030 -->|1| component_61409521ff1894ea
+    component_8a02639861b17030 -->|1| component_1781ac4cd86b26c8
+    component_8a02639861b17030 -->|1| component_d47c1defcbc2c5c5
+    component_8a02639861b17030 -->|1| component_77f87846fca83437
+    component_8a02639861b17030 -->|1| component_14c18eb81d00fa51
+    component_8a02639861b17030 -->|1| component_50474a77924c7ea9
+    component_8a02639861b17030 -->|1| component_451d21747f1d28e5
+    component_a19d51582afe3689 -->|1| component_f2b6638f100c441c
+    component_a19d51582afe3689 -->|1| component_7a349b8bf946dcf4
+    component_a19d51582afe3689 -->|1| component_3052c578ff87c120
+    component_a19d51582afe3689 -->|1| component_fedac7a20dcc0999
+    component_a19d51582afe3689 -->|1| component_e42fb421c723b80c
+    component_a19d51582afe3689 -->|1| component_07b61a273b634985
+    component_4065df324dac9b59 -->|1| component_632c571dfbeae3dd
+    component_4065df324dac9b59 -->|1| component_072c12865daf10f4
+    component_4065df324dac9b59 -->|1| component_fe148d56b8f82a54
+    component_4065df324dac9b59 -->|1| component_f2b6638f100c441c
+    component_4065df324dac9b59 -->|1| component_7a349b8bf946dcf4
+    component_4065df324dac9b59 -->|1| component_f5f2b6122a3c7236
+    component_4065df324dac9b59 -->|1| component_07b61a273b634985
+    component_632c571dfbeae3dd -->|1| component_f2b6638f100c441c
+    component_632c571dfbeae3dd -->|1| component_f05a35c800b73da6
+    component_632c571dfbeae3dd -->|1| component_07b61a273b634985
+    component_072c12865daf10f4 -->|1| component_f2b6638f100c441c
+    component_072c12865daf10f4 -->|1| component_fedac7a20dcc0999
+    component_072c12865daf10f4 -->|1| component_e42fb421c723b80c
+    component_6219a78cfd8dfdc9 -->|1| component_a19d51582afe3689
+    component_6219a78cfd8dfdc9 -->|1| component_4065df324dac9b59
+    component_6219a78cfd8dfdc9 -->|1| component_d2dc08c1943dc808
+    component_6219a78cfd8dfdc9 -->|1| component_a093f1767f5fbcf2
+    component_6219a78cfd8dfdc9 -->|1| component_07b61a273b634985
+    component_fe148d56b8f82a54 -->|1| component_f2b6638f100c441c
+    component_75c504c9be04697c -->|1| component_0470f1a0dd755364
+    component_75c504c9be04697c -->|1| component_42576e4251dca80a
+    component_f4d6cede0a764463 -->|1| component_75c504c9be04697c
+    component_f4d6cede0a764463 -->|1| component_61b23765d2b85b6b
+    component_f4d6cede0a764463 -->|1| component_4bee90ed11716267
+    component_f4d6cede0a764463 -->|1| component_f6c0c128f03156d2
+    component_f4d6cede0a764463 -->|1| component_0470f1a0dd755364
+    component_f4d6cede0a764463 -->|1| component_f2b6638f100c441c
+    component_f4d6cede0a764463 -->|1| component_7a349b8bf946dcf4
+    component_f4d6cede0a764463 -->|1| component_42576e4251dca80a
+    component_f4d6cede0a764463 -->|1| component_f5f2b6122a3c7236
+    component_61b23765d2b85b6b -->|1| component_f05a35c800b73da6
+    component_61b23765d2b85b6b -->|1| component_e280a711a544f4a9
+    component_61b23765d2b85b6b -->|1| component_07b61a273b634985
+    component_4bee90ed11716267 -->|1| component_0470f1a0dd755364
+    component_b7f29f690c59e7d4 -->|1| component_a19d51582afe3689
+    component_b7f29f690c59e7d4 -->|1| component_f4d6cede0a764463
+    component_b7f29f690c59e7d4 -->|1| component_d2dc08c1943dc808
+    component_b7f29f690c59e7d4 -->|1| component_a093f1767f5fbcf2
+    component_b7f29f690c59e7d4 -->|1| component_07b61a273b634985
+    component_f6c0c128f03156d2 -->|1| component_f2b6638f100c441c
+    component_f6c0c128f03156d2 -->|1| component_7a349b8bf946dcf4
+    component_f6c0c128f03156d2 -->|1| component_42576e4251dca80a
+    component_f6c0c128f03156d2 -->|1| component_e42fb421c723b80c
+    component_98d7e27cd63e6fec -->|1| component_44ffb00b9989d267
+    component_98d7e27cd63e6fec -->|1| component_7a349b8bf946dcf4
+    component_98d7e27cd63e6fec -->|1| component_f5f2b6122a3c7236
+    component_44ffb00b9989d267 -->|1| component_7a349b8bf946dcf4
+    component_44ffb00b9989d267 -->|1| component_f05a35c800b73da6
+    component_44ffb00b9989d267 -->|1| component_e280a711a544f4a9
+    component_61409521ff1894ea -->|1| component_a19d51582afe3689
+    component_61409521ff1894ea -->|1| component_98d7e27cd63e6fec
+    component_61409521ff1894ea -->|1| component_d2dc08c1943dc808
+    component_61409521ff1894ea -->|1| component_a093f1767f5fbcf2
+    component_61409521ff1894ea -->|1| component_07b61a273b634985
+    component_044205d0a48a015e -->|1| component_934278162819b9a6
+    component_044205d0a48a015e -->|1| component_ce55c4fd0e287db1
+    component_044205d0a48a015e -->|1| component_f2b6638f100c441c
+    component_044205d0a48a015e -->|1| component_7a349b8bf946dcf4
+    component_044205d0a48a015e -->|1| component_f5f2b6122a3c7236
+    component_044205d0a48a015e -->|1| component_07b61a273b634985
+    component_934278162819b9a6 -->|1| component_f2b6638f100c441c
+    component_934278162819b9a6 -->|1| component_f05a35c800b73da6
+    component_934278162819b9a6 -->|1| component_07b61a273b634985
+    component_1781ac4cd86b26c8 -->|1| component_a19d51582afe3689
+    component_1781ac4cd86b26c8 -->|1| component_044205d0a48a015e
+    component_1781ac4cd86b26c8 -->|1| component_d2dc08c1943dc808
+    component_1781ac4cd86b26c8 -->|1| component_a093f1767f5fbcf2
+    component_1781ac4cd86b26c8 -->|1| component_07b61a273b634985
+    component_d47c1defcbc2c5c5 -->|1| component_a19d51582afe3689
+    component_d47c1defcbc2c5c5 -->|1| component_e09dcca20929d21b
+    component_d47c1defcbc2c5c5 -->|1| component_d2dc08c1943dc808
+    component_d47c1defcbc2c5c5 -->|1| component_a093f1767f5fbcf2
+    component_d47c1defcbc2c5c5 -->|1| component_07b61a273b634985
+    component_e09dcca20929d21b -->|1| component_263691c198461511
+    component_e09dcca20929d21b -->|1| component_8b05e2922fc7d37b
+    component_e09dcca20929d21b -->|1| component_f2b6638f100c441c
+    component_e09dcca20929d21b -->|1| component_7a349b8bf946dcf4
+    component_e09dcca20929d21b -->|1| component_f5f2b6122a3c7236
+    component_e09dcca20929d21b -->|1| component_07b61a273b634985
+    component_263691c198461511 -->|1| component_f2b6638f100c441c
+    component_263691c198461511 -->|1| component_f05a35c800b73da6
+    component_263691c198461511 -->|1| component_07b61a273b634985
+    component_77f87846fca83437 -->|1| component_a19d51582afe3689
+    component_77f87846fca83437 -->|1| component_d14593a22f2cda3a
+    component_77f87846fca83437 -->|1| component_d2dc08c1943dc808
+    component_77f87846fca83437 -->|1| component_a093f1767f5fbcf2
+    component_77f87846fca83437 -->|1| component_07b61a273b634985
+    component_d14593a22f2cda3a -->|1| component_044205d0a48a015e
+    component_d14593a22f2cda3a -->|1| component_e09dcca20929d21b
+    component_d14593a22f2cda3a -->|1| component_577132539b678221
+    component_d14593a22f2cda3a -->|1| component_f2b6638f100c441c
+    component_d14593a22f2cda3a -->|1| component_7a349b8bf946dcf4
+    component_d14593a22f2cda3a -->|1| component_f05a35c800b73da6
+    component_d14593a22f2cda3a -->|1| component_f5f2b6122a3c7236
+    component_d14593a22f2cda3a -->|1| component_e42fb421c723b80c
+    component_d14593a22f2cda3a -->|1| component_07b61a273b634985
+    component_577132539b678221 -->|1| component_f2b6638f100c441c
+    component_577132539b678221 -->|1| component_f05a35c800b73da6
+    component_577132539b678221 -->|1| component_07b61a273b634985
+    component_14c18eb81d00fa51 -->|1| component_a19d51582afe3689
+    component_14c18eb81d00fa51 -->|1| component_a87b78c88caabccb
+    component_14c18eb81d00fa51 -->|1| component_d2dc08c1943dc808
+    component_14c18eb81d00fa51 -->|1| component_a093f1767f5fbcf2
+    component_14c18eb81d00fa51 -->|1| component_07b61a273b634985
+    component_a87b78c88caabccb -->|1| component_d7353d2ec0c8494c
+    component_a87b78c88caabccb -->|1| component_1991bffe52b628e2
+    component_a87b78c88caabccb -->|1| component_f2b6638f100c441c
+    component_a87b78c88caabccb -->|1| component_7a349b8bf946dcf4
+    component_a87b78c88caabccb -->|1| component_f05a35c800b73da6
+    component_a87b78c88caabccb -->|1| component_f5f2b6122a3c7236
+    component_a87b78c88caabccb -->|1| component_07b61a273b634985
+    component_d7353d2ec0c8494c -->|1| component_f2b6638f100c441c
+    component_d7353d2ec0c8494c -->|1| component_f05a35c800b73da6
+    component_d7353d2ec0c8494c -->|1| component_07b61a273b634985
+    component_f2b6638f100c441c -->|1| component_e280a711a544f4a9
+    component_f2b6638f100c441c -->|1| component_07b61a273b634985
+    component_7a349b8bf946dcf4 -->|1| component_f2b6638f100c441c
+    component_7a349b8bf946dcf4 -->|1| component_e280a711a544f4a9
+    component_f5f2b6122a3c7236 -->|1| component_7a349b8bf946dcf4
+    component_f5f2b6122a3c7236 -->|1| component_f05a35c800b73da6
+    component_85093e6ad272b050 -->|1| component_f05a35c800b73da6
+    component_76803e45fd5b9dc2 -->|1| component_f05a35c800b73da6
+    component_76803e45fd5b9dc2 -->|1| component_85093e6ad272b050
+    component_70168bc900946c83 -->|1| component_f05a35c800b73da6
+    component_70168bc900946c83 -->|1| component_85093e6ad272b050
+    component_3a11cc67fcf303cc -->|1| component_85093e6ad272b050
+    component_d2dc08c1943dc808 -->|1| component_85093e6ad272b050
+    component_d2dc08c1943dc808 -->|1| component_76803e45fd5b9dc2
+    component_d2dc08c1943dc808 -->|1| component_70168bc900946c83
+    component_d2dc08c1943dc808 -->|1| component_3a11cc67fcf303cc
+    component_50474a77924c7ea9 -->|1| component_a19d51582afe3689
+    component_50474a77924c7ea9 -->|1| component_4065df324dac9b59
+    component_50474a77924c7ea9 -->|1| component_f4d6cede0a764463
+    component_50474a77924c7ea9 -->|1| component_98d7e27cd63e6fec
+    component_50474a77924c7ea9 -->|1| component_044205d0a48a015e
+    component_50474a77924c7ea9 -->|1| component_e09dcca20929d21b
+    component_50474a77924c7ea9 -->|1| component_d14593a22f2cda3a
+    component_50474a77924c7ea9 -->|1| component_a87b78c88caabccb
+    component_50474a77924c7ea9 -->|1| component_f05a35c800b73da6
+    component_50474a77924c7ea9 -->|1| component_d2dc08c1943dc808
+    component_50474a77924c7ea9 -->|1| component_a093f1767f5fbcf2
+    component_50474a77924c7ea9 -->|1| component_07b61a273b634985
+    component_451d21747f1d28e5 -->|1| component_a093f1767f5fbcf2
+    component_a093f1767f5fbcf2 -->|1| component_e42fb421c723b80c
+    component_07b61a273b634985 -->|1| component_e42fb421c723b80c

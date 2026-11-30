@@ -130,7 +130,8 @@ pymetrica architecture-health path/to/project --diagram
 
 This writes `<root>_YYYYMMDD_HH_MM.mmd` in the current working directory.
 `--diagram-filename PATH` enables generation by itself, normalizes `PATH` to a
-`.mmd` suffix, and overwrites an existing file. Use
+`.mmd` suffix, creates missing parent directories, and overwrites an existing
+file. Relative paths start from the current working directory. Use
 `--max-container-levels INTEGER` and `--group-deps-to-container` to control the
 diagram structure.
 

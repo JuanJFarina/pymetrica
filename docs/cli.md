@@ -221,10 +221,12 @@ resolved architecture graph. With `--diagram`, it writes the Mermaid diagram
 to `<root>_YYYYMMDD_HH_MM.mmd` in the current working directory. Providing
 `--diagram-filename` also enables diagram generation without requiring
 `--diagram`, normalizes the filename to the `.mmd` extension, and overwrites an
-existing file with that name. `--max-container-levels` defaults to `1` and must
-be at least `1`; `--group-deps-to-container` groups component dependencies by
-their target container. With `BASIC_HOOK`, it exits with `32` when a layer
-violates `[tool.pymetrica.allowed_layer_dependencies]`.
+existing file with that name. Relative paths are resolved from the current
+working directory, and missing parent directories are created.
+`--max-container-levels` defaults to `1` and must be at least `1`;
+`--group-deps-to-container` groups component dependencies by their target
+container. With `BASIC_HOOK`, it exits with `32` when a layer violates
+`[tool.pymetrica.allowed_layer_dependencies]`.
 
 ## Standalone Console Scripts
 

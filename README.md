@@ -546,7 +546,9 @@ pymetrica architecture-health path/to/project --diagram
 `<root>_YYYYMMDD_HH_MM.mmd` in the current working directory. Use
 `--diagram-filename`, `--max-container-levels`, and
 `--group-deps-to-container` to customize its output. An explicit filename is
-normalized to `.mmd` and overwritten if it already exists.
+normalized to `.mmd` and overwritten if it already exists. Relative paths are
+resolved from the current working directory, and missing parent directories are
+created automatically.
 
 The generated `.mmd` files can be rendered using:
 
@@ -555,6 +557,8 @@ The generated `.mmd` files can be rendered using:
 * documentation pipelines
 
 The diagram uses the resolved module graph and supports nested containers.
+This repository keeps automatically refreshed layer, high-level, and low-level
+views under `architecture_diagrams/`.
 
 ---
 

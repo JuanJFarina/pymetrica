@@ -107,5 +107,7 @@ def create_diagram(
 ) -> str:
     diagram = architecture_to_mermaid(architecture)
     if filename:
-        Path(filename).write_text(f"{diagram}\n", encoding="utf-8")
+        output_path = Path(filename)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        output_path.write_text(f"{diagram}\n", encoding="utf-8")
     return diagram

@@ -93,7 +93,8 @@ It writes `<root>_YYYYMMDD_HH_MM.mmd` in the current working directory.
 `--diagram-filename` chooses an output file, `--max-container-levels` controls
 nesting depth, and `--group-deps-to-container` projects component dependencies
 onto their target containers. Explicit filenames are normalized to `.mmd` and
-overwrite existing files.
+overwrite existing files. Relative paths are resolved from the current working
+directory, with missing parent directories created automatically.
 
 ## Reporting Model
 

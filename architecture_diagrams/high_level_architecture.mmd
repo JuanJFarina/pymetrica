@@ -1,0 +1,93 @@
+%%{init: {"themeCSS": ".cluster rect { stroke-width: 4px !important;} .edgeLabel {font-size: 30px;} .cluster-label {font-size: 20px !important;}"}}%%
+
+flowchart TB
+    subgraph container_0["pymetrica"]
+        direction TB
+        component_8a02639861b17030["__main__ (0.0k)"]
+        component_50474a77924c7ea9["run_all (0.1k)"]
+        component_451d21747f1d28e5["status (0.0k)"]
+        subgraph container_1["codebase_parser"]
+            direction TB
+            component_a19d51582afe3689["codebase_parser (0.1k)"]
+        end
+        subgraph container_2["metric_calculators"]
+            direction TB
+            component_5b04899150d8f4b8["abstract_lines_of_code (0.2k)"]
+            component_e8e57614e5a43ffe["architecture_health (0.7k)"]
+            component_3a1c79eaca22fecb["base_stats (0.1k)"]
+            component_e506c933ea130a5d["cyclomatic_complexity (0.2k)"]
+            component_e9bc874af2c8f950["halstead_volume (0.2k)"]
+            component_32d22024aa5d14a9["maintainability_cost (0.2k)"]
+            component_4f4b4647bc094229["primitive_obsession (0.3k)"]
+        end
+        subgraph container_3["models"]
+            direction TB
+            component_0470f1a0dd755364["abstractions (0.0k)"]
+            component_f2b6638f100c441c["code (0.0k)"]
+            component_7a349b8bf946dcf4["codebase (0.0k)"]
+            component_42576e4251dca80a["graph (0.0k)"]
+            component_f05a35c800b73da6["metric (0.0k)"]
+            component_f5f2b6122a3c7236["metric_calculator (0.0k)"]
+            component_85093e6ad272b050["report_generator (0.0k)"]
+            component_e280a711a544f4a9["value_objects (0.0k)"]
+        end
+        subgraph container_4["report_generators"]
+            direction TB
+            component_76803e45fd5b9dc2["basic_hook_report (0.0k)"]
+            component_70168bc900946c83["basic_terminal_report (0.0k)"]
+            component_3a11cc67fcf303cc["json_report (0.0k)"]
+            component_d2dc08c1943dc808["reports_mapping (0.0k)"]
+        end
+        subgraph container_5["utils"]
+            direction TB
+            component_3052c578ff87c120["is_comment (0.0k)"]
+            component_fedac7a20dcc0999["is_lloc (0.0k)"]
+            component_e42fb421c723b80c["logging (0.0k)"]
+            component_a093f1767f5fbcf2["profiler (0.0k)"]
+            component_07b61a273b634985["settings (0.1k)"]
+        end
+    end
+    component_8a02639861b17030 -->|7| container_2
+    component_8a02639861b17030 -->|1| component_50474a77924c7ea9
+    component_8a02639861b17030 -->|1| component_451d21747f1d28e5
+    component_a19d51582afe3689 -->|2| container_3
+    component_a19d51582afe3689 -->|4| container_5
+    component_5b04899150d8f4b8 -->|1| container_1
+    component_5b04899150d8f4b8 -->|7| container_3
+    component_5b04899150d8f4b8 -->|1| container_4
+    component_5b04899150d8f4b8 -->|6| container_5
+    component_e8e57614e5a43ffe -->|1| container_1
+    component_e8e57614e5a43ffe -->|13| container_3
+    component_e8e57614e5a43ffe -->|1| container_4
+    component_e8e57614e5a43ffe -->|4| container_5
+    component_3a1c79eaca22fecb -->|1| container_1
+    component_3a1c79eaca22fecb -->|5| container_3
+    component_3a1c79eaca22fecb -->|1| container_4
+    component_3a1c79eaca22fecb -->|2| container_5
+    component_e506c933ea130a5d -->|1| container_1
+    component_e506c933ea130a5d -->|5| container_3
+    component_e506c933ea130a5d -->|1| container_4
+    component_e506c933ea130a5d -->|4| container_5
+    component_e9bc874af2c8f950 -->|1| container_1
+    component_e9bc874af2c8f950 -->|5| container_3
+    component_e9bc874af2c8f950 -->|1| container_4
+    component_e9bc874af2c8f950 -->|4| container_5
+    component_32d22024aa5d14a9 -->|1| container_1
+    component_32d22024aa5d14a9 -->|6| container_3
+    component_32d22024aa5d14a9 -->|1| container_4
+    component_32d22024aa5d14a9 -->|5| container_5
+    component_4f4b4647bc094229 -->|1| container_1
+    component_4f4b4647bc094229 -->|6| container_3
+    component_4f4b4647bc094229 -->|1| container_4
+    component_4f4b4647bc094229 -->|4| container_5
+    component_f2b6638f100c441c -->|1| container_5
+    component_76803e45fd5b9dc2 -->|2| container_3
+    component_70168bc900946c83 -->|2| container_3
+    component_3a11cc67fcf303cc -->|1| container_3
+    component_d2dc08c1943dc808 -->|1| container_3
+    component_50474a77924c7ea9 -->|1| container_1
+    component_50474a77924c7ea9 -->|7| container_2
+    component_50474a77924c7ea9 -->|1| container_3
+    component_50474a77924c7ea9 -->|1| container_4
+    component_50474a77924c7ea9 -->|2| container_5
+    component_451d21747f1d28e5 -->|1| container_5

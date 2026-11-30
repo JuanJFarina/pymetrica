@@ -70,7 +70,7 @@ def test_renders_components_in_nested_container_subgraphs() -> None:
 
 
 def test_writes_diagram_to_file(tmp_path: Path) -> None:
-    output = tmp_path / "architecture.mmd"
+    output = tmp_path / "nested" / "architecture.mmd"
 
     diagram = create_diagram(_architecture(), str(output))
 

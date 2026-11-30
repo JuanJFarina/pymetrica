@@ -1,0 +1,31 @@
+%%{init: {"themeCSS": ".cluster rect { stroke-width: 4px !important;} .edgeLabel {font-size: 30px;} .cluster-label {font-size: 20px !important;}"}}%%
+
+flowchart TB
+    subgraph container_0["pymetrica"]
+        direction TB
+        component_8a02639861b17030["__main__ (0.0k)"]
+        component_d3a0803ab63b68a5["codebase_parser (0.1k)"]
+        component_08aedf72ad3b05df["metric_calculators (1.9k)"]
+        component_25a533258518a75b["models (0.2k)"]
+        component_4e1a71efde1d582c["report_generators (0.1k)"]
+        component_50474a77924c7ea9["run_all (0.1k)"]
+        component_451d21747f1d28e5["status (0.0k)"]
+        component_bb3ad6c9cd8956ca["utils (0.1k)"]
+    end
+    component_8a02639861b17030 -->|7| component_08aedf72ad3b05df
+    component_8a02639861b17030 -->|1| component_50474a77924c7ea9
+    component_8a02639861b17030 -->|1| component_451d21747f1d28e5
+    component_d3a0803ab63b68a5 -->|2| component_25a533258518a75b
+    component_d3a0803ab63b68a5 -->|4| component_bb3ad6c9cd8956ca
+    component_08aedf72ad3b05df -->|7| component_d3a0803ab63b68a5
+    component_08aedf72ad3b05df -->|47| component_25a533258518a75b
+    component_08aedf72ad3b05df -->|7| component_4e1a71efde1d582c
+    component_08aedf72ad3b05df -->|29| component_bb3ad6c9cd8956ca
+    component_25a533258518a75b -->|1| component_bb3ad6c9cd8956ca
+    component_4e1a71efde1d582c -->|6| component_25a533258518a75b
+    component_50474a77924c7ea9 -->|1| component_d3a0803ab63b68a5
+    component_50474a77924c7ea9 -->|7| component_08aedf72ad3b05df
+    component_50474a77924c7ea9 -->|1| component_25a533258518a75b
+    component_50474a77924c7ea9 -->|1| component_4e1a71efde1d582c
+    component_50474a77924c7ea9 -->|2| component_bb3ad6c9cd8956ca
+    component_451d21747f1d28e5 -->|1| component_bb3ad6c9cd8956ca
