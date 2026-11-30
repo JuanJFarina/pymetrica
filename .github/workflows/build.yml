@@ -98,16 +98,16 @@ jobs:
           pip install -e .
 
           pymetrica architecture-health . \
-            --diagram-filename architecture_diagrams/layer_architecture.mmd \
+            --diagram-filename architecture_diagrams/01_layer_architecture.mmd \
             --max-container-levels 1
 
           pymetrica architecture-health . \
-            --diagram-filename architecture_diagrams/high_level_architecture.mmd \
+            --diagram-filename architecture_diagrams/02_high_level_architecture.mmd \
             --max-container-levels 2 \
             --group-deps-to-container
 
           pymetrica architecture-health . \
-            --diagram-filename architecture_diagrams/low_level_architecture.mmd \
+            --diagram-filename architecture_diagrams/03_low_level_architecture.mmd \
             --max-container-levels 10
 
           differences=$(git status --porcelain -- architecture_diagrams)
