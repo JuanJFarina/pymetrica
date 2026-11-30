@@ -5,7 +5,6 @@ from json import dumps
 from pymetrica.models import Component, Container, Dependency, Graph
 
 PackagePath = tuple[str, ...]
-SYNTHETIC_ROOT = "<root>"
 
 
 def _component_code_hash(
@@ -53,7 +52,7 @@ def _root_name(
     has_root_modules = any("." not in node.name for node in graph.nodes)
     if len(top_level_packages) == 1 and not has_root_modules:
         return next(iter(top_level_packages)), False
-    return SYNTHETIC_ROOT, True
+    return "<root>", True
 
 
 class _ArchitectureBuilder:
