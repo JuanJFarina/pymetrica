@@ -2,9 +2,11 @@
 
 
 
-## v1.7.0 (2026-11-29)
+## v1.7.0 (2026-11-30)
 
 ### Feature
+
+* feat(code): add architecture stats and dependencies constraints ([`1f6b2d3`](https://github.com/JuanJFarina/pymetrica/commit/1f6b2d3e5e61a5420a291c127d9ec8a44cd1b8f0))
 
 * feat(code): add component size to architecture stats ([`bdcba6f`](https://github.com/JuanJFarina/pymetrica/commit/bdcba6f2cec0cd54714ae4f9961ac2ff2a9d5a5c))
 
