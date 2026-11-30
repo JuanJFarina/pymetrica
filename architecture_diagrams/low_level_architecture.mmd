@@ -22,7 +22,7 @@ flowchart TB
             end
             subgraph container_4["architecture_health"]
                 direction TB
-                component_75c504c9be04697c["architecture_builder (0.2k)"]
+                component_8f4220b0e0b70547["architecture_builder (0.2k)"]
                 component_f4d6cede0a764463["architecture_health_calculator (0.1k)"]
                 component_61b23765d2b85b6b["architecture_health_metric (0.1k)"]
                 component_4bee90ed11716267["diagram_generator (0.1k)"]
@@ -65,7 +65,7 @@ flowchart TB
         end
         subgraph container_10["models"]
             direction TB
-            component_0470f1a0dd755364["abstractions (0.0k)"]
+            component_1672deb12212c4ec["abstractions (0.0k)"]
             component_f2b6638f100c441c["code (0.0k)"]
             component_7a349b8bf946dcf4["codebase (0.0k)"]
             component_42576e4251dca80a["graph (0.0k)"]
@@ -83,6 +83,7 @@ flowchart TB
         end
         subgraph container_12["utils"]
             direction TB
+            component_71f11ab37960fee6["hash (0.0k)"]
             component_3052c578ff87c120["is_comment (0.0k)"]
             component_fedac7a20dcc0999["is_lloc (0.0k)"]
             component_e42fb421c723b80c["logging (0.0k)"]
@@ -124,13 +125,13 @@ flowchart TB
     component_6219a78cfd8dfdc9 -->|1| component_a093f1767f5fbcf2
     component_6219a78cfd8dfdc9 -->|1| component_07b61a273b634985
     component_fe148d56b8f82a54 -->|1| component_f2b6638f100c441c
-    component_75c504c9be04697c -->|1| component_0470f1a0dd755364
-    component_75c504c9be04697c -->|1| component_42576e4251dca80a
-    component_f4d6cede0a764463 -->|1| component_75c504c9be04697c
+    component_8f4220b0e0b70547 -->|1| component_1672deb12212c4ec
+    component_8f4220b0e0b70547 -->|1| component_42576e4251dca80a
+    component_f4d6cede0a764463 -->|1| component_8f4220b0e0b70547
     component_f4d6cede0a764463 -->|1| component_61b23765d2b85b6b
     component_f4d6cede0a764463 -->|1| component_4bee90ed11716267
     component_f4d6cede0a764463 -->|1| component_f6c0c128f03156d2
-    component_f4d6cede0a764463 -->|1| component_0470f1a0dd755364
+    component_f4d6cede0a764463 -->|1| component_1672deb12212c4ec
     component_f4d6cede0a764463 -->|1| component_f2b6638f100c441c
     component_f4d6cede0a764463 -->|1| component_7a349b8bf946dcf4
     component_f4d6cede0a764463 -->|1| component_42576e4251dca80a
@@ -138,7 +139,7 @@ flowchart TB
     component_61b23765d2b85b6b -->|1| component_f05a35c800b73da6
     component_61b23765d2b85b6b -->|1| component_e280a711a544f4a9
     component_61b23765d2b85b6b -->|1| component_07b61a273b634985
-    component_4bee90ed11716267 -->|1| component_0470f1a0dd755364
+    component_4bee90ed11716267 -->|1| component_1672deb12212c4ec
     component_b7f29f690c59e7d4 -->|1| component_a19d51582afe3689
     component_b7f29f690c59e7d4 -->|1| component_f4d6cede0a764463
     component_b7f29f690c59e7d4 -->|1| component_d2dc08c1943dc808
@@ -219,6 +220,7 @@ flowchart TB
     component_d7353d2ec0c8494c -->|1| component_f2b6638f100c441c
     component_d7353d2ec0c8494c -->|1| component_f05a35c800b73da6
     component_d7353d2ec0c8494c -->|1| component_07b61a273b634985
+    component_1672deb12212c4ec -->|1| component_71f11ab37960fee6
     component_f2b6638f100c441c -->|1| component_e280a711a544f4a9
     component_f2b6638f100c441c -->|1| component_07b61a273b634985
     component_7a349b8bf946dcf4 -->|1| component_f2b6638f100c441c
