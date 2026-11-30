@@ -6,6 +6,8 @@
 
 ### Feature
 
+* feat(ci): add diagram generation and auto commit to github workflow ([`5d34944`](https://github.com/JuanJFarina/pymetrica/commit/5d34944814c294466a330e4d7c25e43f9ff7fe3a))
+
 * feat(code): add token size ([`c9ea99d`](https://github.com/JuanJFarina/pymetrica/commit/c9ea99d74142f4a9864716ebedafd325dacbfe49))
 
 * feat(code): add architecture stats and dependencies constraints ([`1f6b2d3`](https://github.com/JuanJFarina/pymetrica/commit/1f6b2d3e5e61a5420a291c127d9ec8a44cd1b8f0))
