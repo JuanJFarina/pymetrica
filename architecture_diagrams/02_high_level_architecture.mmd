@@ -13,7 +13,7 @@ flowchart TB
         subgraph container_2["metric_calculators"]
             direction TB
             component_5b04899150d8f4b8["abstract_lines_of_code (0.2k)"]
-            component_e8e57614e5a43ffe["architecture_health (0.7k)"]
+            component_98ab90699d7fc607["architecture_health (0.7k)"]
             component_3a1c79eaca22fecb["base_stats (0.1k)"]
             component_e506c933ea130a5d["cyclomatic_complexity (0.2k)"]
             component_e9bc874af2c8f950["halstead_volume (0.2k)"]
@@ -22,7 +22,7 @@ flowchart TB
         end
         subgraph container_3["models"]
             direction TB
-            component_0470f1a0dd755364["abstractions (0.0k)"]
+            component_1672deb12212c4ec["abstractions (0.0k)"]
             component_f2b6638f100c441c["code (0.0k)"]
             component_7a349b8bf946dcf4["codebase (0.0k)"]
             component_42576e4251dca80a["graph (0.0k)"]
@@ -40,6 +40,7 @@ flowchart TB
         end
         subgraph container_5["utils"]
             direction TB
+            component_71f11ab37960fee6["hash (0.0k)"]
             component_3052c578ff87c120["is_comment (0.0k)"]
             component_fedac7a20dcc0999["is_lloc (0.0k)"]
             component_e42fb421c723b80c["logging (0.0k)"]
@@ -56,10 +57,10 @@ flowchart TB
     component_5b04899150d8f4b8 -->|7| container_3
     component_5b04899150d8f4b8 -->|1| container_4
     component_5b04899150d8f4b8 -->|6| container_5
-    component_e8e57614e5a43ffe -->|1| container_1
-    component_e8e57614e5a43ffe -->|13| container_3
-    component_e8e57614e5a43ffe -->|1| container_4
-    component_e8e57614e5a43ffe -->|4| container_5
+    component_98ab90699d7fc607 -->|1| container_1
+    component_98ab90699d7fc607 -->|13| container_3
+    component_98ab90699d7fc607 -->|1| container_4
+    component_98ab90699d7fc607 -->|4| container_5
     component_3a1c79eaca22fecb -->|1| container_1
     component_3a1c79eaca22fecb -->|5| container_3
     component_3a1c79eaca22fecb -->|1| container_4
@@ -80,6 +81,7 @@ flowchart TB
     component_4f4b4647bc094229 -->|6| container_3
     component_4f4b4647bc094229 -->|1| container_4
     component_4f4b4647bc094229 -->|4| container_5
+    component_1672deb12212c4ec -->|1| container_5
     component_f2b6638f100c441c -->|1| container_5
     component_76803e45fd5b9dc2 -->|2| container_3
     component_70168bc900946c83 -->|2| container_3
