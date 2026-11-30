@@ -1,3 +1,4 @@
+from .hash import stable_hash
 from .is_comment import is_comment_line
 from .is_lloc import is_logical_line_of_code
 from .logging import log
@@ -10,4 +11,5 @@ __all__ = [
     "is_logical_line_of_code",
     "log",
     "run_profiler",
+    "stable_hash",
 ]

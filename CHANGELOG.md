@@ -2,6 +2,13 @@
 
 
 
+## v1.7.1 (2026-11-30)
+
+### Fix
+
+* fix(config): small refactor to architecture builder ([`e5401bd`](https://github.com/JuanJFarina/pymetrica/commit/e5401bd280a1d7fe47c9d97185df27fb27371738))
+
+
 ## v1.7.0 (2026-11-30)
 
 ### Feature
