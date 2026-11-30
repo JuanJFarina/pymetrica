@@ -2,7 +2,14 @@
 
 
 
-## v1.7.1 (2026-11-30)
+## v1.7.2 (2026-11-30)
+
+### Fix
+
+* fix(config): remove unneeded constant ([`2641666`](https://github.com/JuanJFarina/pymetrica/commit/264166684e74e187dd4aa6adb24918298f1753c1))
+
+
+## v1.7.1 (2026-12-01)
 
 ### Fix
 
