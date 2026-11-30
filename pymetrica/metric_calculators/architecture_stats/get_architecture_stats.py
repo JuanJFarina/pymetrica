@@ -1,17 +1,17 @@
 import click
 
 from pymetrica.codebase_parser import parse_codebase
-
-# from pymetrica.report_generators import REPORTS_MAPPING
-from pymetrica.utils import log, run_profiler
+from pymetrica.report_generators import REPORTS_MAPPING
+from pymetrica.utils import run_profiler
 from pymetrica.utils.settings import update_config_from_pyproject
 
-from .architecture_builder import from_graph_to_architecture
-from .diagram_generator import create_diagram
-from .graph_builder import create_graph
+from .architecture_stats_calculator import ArchitectureStatsCalculator
+
+architecture_stats_calculator = ArchitectureStatsCalculator()
 
 
 @click.command()
+@click.option("-rt", "--report-type", type=str, default="BASIC_TERMINAL")
 @click.option(
     "--diagram",
     is_flag=True,
@@ -28,24 +28,20 @@ def architecture_stats(
     max_container_levels: int = 1,
     group_deps_to_container: bool = False,
     diagram_filename: str | None = None,
+    report_type: str = "BASIC_TERMINAL",
 ) -> None:
     update_config_from_pyproject(dir_path)
     codebase = parse_codebase(dir_path)
-    graph = create_graph(codebase)
-    architecture = from_graph_to_architecture(
-        graph,
-        max_container_levels,
-        group_deps_to_container,
+    analysis = architecture_stats_calculator.analyze(
+        codebase,
+        generate_diagram=diagram,
+        max_container_levels=max_container_levels,
+        group_deps_to_container=group_deps_to_container,
+        diagram_filename=diagram_filename,
     )
-    if diagram:
-        rendered_diagram = create_diagram(
-            architecture,
-            filename=diagram_filename,
-        )
-        if diagram_filename is None:
-            click.echo(rendered_diagram)
+    if diagram and diagram_filename is None and analysis.diagram is not None:
+        click.echo(analysis.diagram)
 
-    log.info("Architecture stats calculation is not implemented yet.")
-    # metric = architecture_stats_calculator.calculate_metric(codebase)
-    # report = REPORTS_MAPPING["BASIC_TERMINAL"]([metric]).long_report()
-    # report.echo_and_exit()
+    report_generator = REPORTS_MAPPING[report_type]([analysis.metric])
+    report = report_generator.long_report()
+    report.echo_and_exit()

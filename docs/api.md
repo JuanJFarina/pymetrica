@@ -16,10 +16,10 @@ registry. A typical programmatic workflow is:
 from pymetrica.codebase_parser import parse_codebase
 from pymetrica.metric_calculators import (
     AlocCalculator,
+    ArchitectureStatsCalculator,
     BaseStatsCalculator,
     CCCalculator,
     HalsteadVolumeCalculator,
-    InstabilityCalculator,
     MaintainabilityCostCalculator,
     PrimitiveObsessionCalculator,
 )
@@ -38,7 +38,7 @@ metrics = [
     HalsteadVolumeCalculator().calculate_metric(codebase),
     PrimitiveObsessionCalculator().calculate_metric(codebase),
     MaintainabilityCostCalculator().calculate_metric(codebase),
-    InstabilityCalculator().calculate_metric(codebase),
+    ArchitectureStatsCalculator().calculate_metric(codebase),
 ]
 
 report_generator = REPORTS_MAPPING["BASIC_TERMINAL"](metrics)

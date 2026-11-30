@@ -17,7 +17,7 @@ flowchart TD
         HV["Halstead Volume"]
         PO["Primitive Obsession"]
         MC["Maintainability Cost"]
-        LI["Instability"]
+        ArchitectureStats["Architecture Stats"]
     end
 
     subgraph "Reporting Layer"
@@ -38,7 +38,7 @@ flowchart TD
     MetricsCalc --> HV
     MetricsCalc --> PO
     MetricsCalc --> MC
-    MetricsCalc --> LI
+    MetricsCalc --> ArchitectureStats
 
     BaseStats --> ReportGen
     ALOC --> ReportGen
@@ -46,7 +46,7 @@ flowchart TD
     HV --> ReportGen
     PO --> ReportGen
     MC --> ReportGen
-    LI --> ReportGen
+    ArchitectureStats --> ReportGen
 
     ReportGen --> BasicReport
     ReportGen --> HookReport
@@ -58,7 +58,7 @@ flowchart TD
     NoteCodebase["Note: Builds a Codebase with root files, top-level layers, and parser stats."]
 
     MetricsCalc --- NoteMetric
-    NoteMetric["Note: Produces Metric objects for Base Stats, ALOC, CC, HV, PO, MC, and instability."]
+    NoteMetric["Note: Produces Metric objects for Base Stats, ALOC, CC, HV, PO, MC, and Architecture Stats."]
 
     ReportGen --- NoteReport
     NoteReport["Note: BASIC_TERMINAL, BASIC_HOOK, and JSON are bundled report backends today."]

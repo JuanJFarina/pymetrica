@@ -76,8 +76,11 @@ Metric: Maintainability Cost
 maintainability_cost: 50.678396768622775
 raw_line_cost: 50.638396768622776
 ----------------------------------------------------------------------------------------------------
-Metric: Instability
-root: 0.0
+Metric: Architecture Stats
+root:
+  size_klloc: 0.04
+  instability: 1.0
+  dependencies: [services, utils]
 ----------------------------------------------------------------------------------------------------
 ```
 
@@ -222,9 +225,10 @@ Lower scores indicate better maintainability.
 
 ---
 
-## Instability (LI)
+## Architecture Stats
 
-Measures **package coupling and architectural stability** based on import dependencies.
+Reports each layer's size, outgoing dependencies, and architectural instability
+from Pymetrica's resolved internal dependency graph.
 
 Instability is defined as:
 
@@ -312,7 +316,7 @@ pymetrica cc
 pymetrica hv
 pymetrica po
 pymetrica mc
-pymetrica li
+pymetrica architecture-stats
 pymetrica run-all
 ```
 
@@ -326,7 +330,7 @@ Notes:
 
 * `DIR_PATH` defaults to the current directory
 * `run-all` supports `--long-report` for descriptive summaries and per-layer detail
-* `aloc`, `cc`, `hv`, `po`, `mc`, and `li` always emit the descriptive report format
+* `aloc`, `cc`, `hv`, `po`, `mc`, and `architecture-stats` always emit the descriptive report format
 * all parsing commands honor `[tool.pymetrica].exclude` patterns
 
 ---
@@ -346,6 +350,10 @@ po_targeted_fail_threshold = 2
 mc_fail_threshold = 25
 exclude = ["generated/*", "vendor/*"]
 top_findings = 5
+
+[tool.pymetrica.allowed_layer_dependencies]
+api = ["services", "utils"]
+services = ["repositories", "models"]
 ```
 
 For CLI commands, configuration discovery starts at `DIR_PATH` and walks toward
@@ -369,7 +377,10 @@ Important details:
   prints values and exits with `0`
 * `cc_fail_threshold` fails when `lloc_per_cc` falls below the configured value
 * `run-all` combines threshold failures with exit-code weights `1` for ALOC,
-  `2` for CC, `4` for HV, `8` for MC, and `16` for PO
+  `2` for CC, `4` for HV, `8` for MC, `16` for PO, and `32` for Architecture
+  Stats dependency violations
+* `allowed_layer_dependencies` is an allowlist; omitted layers are unrestricted,
+  while an empty list permits no outgoing layer dependencies
 * single-metric commands using `BASIC_HOOK` return their metric-specific exit
   code when the threshold fails
 * `top_findings = 0` disables top-finding lists in failure messages
@@ -477,10 +488,10 @@ registry. A typical programmatic workflow is:
 from pymetrica.codebase_parser import parse_codebase
 from pymetrica.metric_calculators import (
     AlocCalculator,
+    ArchitectureStatsCalculator,
     BaseStatsCalculator,
     CCCalculator,
     HalsteadVolumeCalculator,
-    InstabilityCalculator,
     MaintainabilityCostCalculator,
     PrimitiveObsessionCalculator,
 )
@@ -499,7 +510,7 @@ metrics = [
     HalsteadVolumeCalculator().calculate_metric(codebase),
     PrimitiveObsessionCalculator().calculate_metric(codebase),
     MaintainabilityCostCalculator().calculate_metric(codebase),
-    InstabilityCalculator().calculate_metric(codebase),
+    ArchitectureStatsCalculator().calculate_metric(codebase),
 ]
 
 report_generator = REPORTS_MAPPING["BASIC_TERMINAL"](metrics)

@@ -44,6 +44,10 @@ po_targeted_fail_threshold = 2
 mc_fail_threshold = 25
 exclude = ["generated/*", "vendor/*"]
 top_findings = 5
+
+[tool.pymetrica.allowed_layer_dependencies]
+api = ["services", "utils"]
+services = ["repositories", "models"]
 ```
 
 Thresholds are positive by default. Set a threshold to `0` when you want to
@@ -58,8 +62,18 @@ and `top_findings` defaults to `5`.
 | `po_all_fail_threshold` | `10` | `all_primitives_percent` greater than the threshold | `po`, `run-all` |
 | `po_targeted_fail_threshold` | `2` | `targeted_primitives_percent` greater than the threshold | `po`, `run-all` |
 | `mc_fail_threshold` | `25` | `maintainability_cost` greater than the threshold | `mc`, `run-all` |
-| `exclude` | `[]` | Relative file paths matched with `fnmatch` | `run-all`, `base-stats`, `aloc`, `cc`, `hv`, `po`, `mc`, `li` |
+| `allowed_layer_dependencies` | `{}` | Outgoing layer dependencies not present in the configured allowlist | `architecture-stats`, `run-all` |
+| `exclude` | `[]` | Relative file paths matched with `fnmatch` | `run-all`, `base-stats`, `architecture-stats`, `aloc`, `cc`, `hv`, `po`, `mc` |
 | `top_findings` | `5` | Number of worst files shown in threshold failure messages; `0` disables the lists | `aloc`, `cc`, `hv`, `po`, `mc`, `run-all` |
+
+## Allowed Layer Dependencies
+
+`allowed_layer_dependencies` is an allowlist keyed by source layer. Layers not
+listed remain unrestricted. An empty list permits no outgoing dependencies for
+that layer. Pymetrica fails Architecture Stats when a constrained layer depends
+on any layer absent from its allowlist.
+
+The synthetic layer for files at the analysis root is named `root`.
 
 ## Exclude Patterns
 
@@ -95,14 +109,14 @@ default `BASIC_TERMINAL` backend prints values and exits with `0`.
 - `4` for HV
 - `8` for Maintainability Cost
 - `16` for Primitive Obsession
+- `32` for Architecture Stats dependency violations
 
 If more than one threshold fails, the exit code is the sum of the matching
 values. For example:
 
 - `5` means ALOC and HV failed.
 - `24` means Primitive Obsession and Maintainability Cost failed.
-
-Instability is always computed, but it is not threshold-gated.
+- `40` means Architecture Stats and Maintainability Cost failed.
 
 ### Single-Metric Commands
 
@@ -114,8 +128,7 @@ when their own positive threshold fails:
 - `hv`: `4`
 - `mc`: `8`
 - `po`: `16`
-
-The `li` command does not currently support a threshold setting.
+- `architecture-stats`: `32` when an allowed-dependency constraint is violated
 
 ## Report Type
 
@@ -142,7 +155,7 @@ difference between short and long reports.
 `-a` / `--audit` is a CLI flag, not a `pyproject.toml` setting. It requests top
 findings and metric guidance regardless of threshold values. It is available on
 `run-all`, `aloc`, `cc`, `hv`, `po`, and `mc`. It is not exposed by `status`,
-`base-stats`, or `li`.
+`base-stats`, or `architecture-stats`.
 
 Audit mode affects report content:
 

@@ -34,6 +34,9 @@ class Configuration(BaseModel):
     po_all_fail_threshold: int = 10
     po_targeted_fail_threshold: int = 2
     exclude: list[str] = Field(default_factory=list)
+    allowed_layer_dependencies: dict[str, list[str]] = Field(
+        default_factory=dict,
+    )
     top_findings: int = 5
 
     @property

@@ -1,13 +1,13 @@
 from .abstract_lines_of_code import AlocCalculator, aloc
-from .architecture_stats import architecture_stats
+from .architecture_stats import (
+    ArchitectureAnalysis,
+    ArchitectureStatsCalculator,
+    ArchitectureStatsResults,
+    architecture_stats,
+)
 from .base_stats import BaseStatsCalculator, BaseStatsResults, base_stats
 from .cyclomatic_complexity import CCCalculator, cc
 from .halstead_volume import HalsteadVolumeCalculator, hv
-from .instability import (
-    InstabilityCalculator,
-    InstabilityResults,
-    li,
-)
 from .maintainability_cost import (
     MaintainabilityCostCalculator,
     MaintainabilityCostResults,
@@ -21,12 +21,13 @@ from .primitive_obsession import (
 
 __all__ = [
     "AlocCalculator",
+    "ArchitectureAnalysis",
+    "ArchitectureStatsCalculator",
+    "ArchitectureStatsResults",
     "BaseStatsCalculator",
     "BaseStatsResults",
     "CCCalculator",
     "HalsteadVolumeCalculator",
-    "InstabilityCalculator",
-    "InstabilityResults",
     "MaintainabilityCostCalculator",
     "MaintainabilityCostResults",
     "PrimitiveObsessionCalculator",
@@ -36,7 +37,6 @@ __all__ = [
     "base_stats",
     "cc",
     "hv",
-    "li",
     "mc",
     "po",
 ]

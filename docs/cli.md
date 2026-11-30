@@ -19,7 +19,7 @@ Available commands:
 - `hv`
 - `po`
 - `mc`
-- `li`
+- `architecture-stats`
 
 ## Shared Conventions
 
@@ -34,7 +34,8 @@ Available commands:
   `threshold_exit_status` field exposes the corresponding threshold status.
 - Only `run-all` supports `--long-report`. Single-metric commands always print
   the descriptive report format.
-- `li` reports instability, but it is not threshold-gated.
+- `architecture-stats` reports layer size, instability, and dependencies. With
+  `BASIC_HOOK`, configured dependency-allowlist violations fail with code `32`.
 - `BASIC_HOOK` is intended for pre-commit hooks and reports only failed metrics.
 
 ### JSON Report Shape
@@ -89,7 +90,7 @@ What it does:
 
 - Parses the codebase.
 - Computes `Base Stats`, `ALOC`, `CC`, `HV`, `Primitive Obsession`,
-  `Maintainability Cost`, and `Instability`.
+  `Maintainability Cost`, and `Architecture Stats`.
 - Uses the longer descriptive layout when `--long-report` is set.
 - Includes top findings regardless of threshold values when `--audit` is set.
 - Returns a composite non-zero exit code if any configured thresholds fail when
@@ -117,11 +118,11 @@ Threshold failures are additive:
 - `4`: HV threshold exceeded
 - `8`: Maintainability Cost threshold exceeded
 - `16`: Primitive Obsession threshold exceeded
+- `32`: Architecture Stats dependency allowlist violated
 
 For example, an exit code of `5` means both the ALOC and HV thresholds were
 exceeded. An exit code of `24` means Primitive Obsession and Maintainability
-Cost failed. The maximum composite failure code is `31`. Instability is always
-included in the report, but it does not contribute to the exit code.
+Cost failed. The maximum composite failure code is `63`.
 
 ## `base-stats`
 
@@ -214,14 +215,16 @@ pymetrica mc [-a|--audit] [-rt BASIC_TERMINAL|BASIC_HOOK|JSON] [DIR_PATH]
 Reports `Maintainability Cost`. With `BASIC_HOOK`, exits with `8` when
 `mc_fail_threshold` is positive and exceeded.
 
-### `li`
+### `architecture-stats`
 
 ```bash
-pymetrica li [-rt BASIC_TERMINAL|BASIC_HOOK|JSON] [DIR_PATH]
+pymetrica architecture-stats [--diagram] [-rt BASIC_TERMINAL|BASIC_HOOK|JSON] [DIR_PATH] [MAX_CONTAINER_LEVELS] [GROUP_DEPS_TO_CONTAINER] [DIAGRAM_FILENAME]
 ```
 
-Reports layer instability values. This command does not currently enforce a
-threshold-based failure status and does not expose `-a` / `--audit` on the CLI.
+Reports each layer's size, instability, and outgoing dependencies using the
+resolved architecture graph. With `--diagram`, it also renders the Mermaid
+architecture diagram. With `BASIC_HOOK`, it exits with `32` when a layer
+violates `[tool.pymetrica.allowed_layer_dependencies]`.
 
 ## Standalone Console Scripts
 
@@ -236,4 +239,4 @@ threshold-based failure status and does not expose `-a` / `--audit` on the CLI.
 
 These map directly to the same implementations used by the main `pymetrica`
 subcommands. There are no separate standalone scripts for `status`,
-`base-stats`, or `li`.
+`base-stats`, or `architecture-stats`.

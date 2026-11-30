@@ -111,3 +111,10 @@ patch_tags = ["fix"]
 
 [tool.pymetrica]
 exclude = ["playground/*"]
+
+[tool.pymetrica.allowed_layer_dependencies]
+codebase_parser = ["models", "utils"]
+metric_calculators = ["codebase_parser", "models", "utils", "report_generators"]
+models = ["utils"]
+report_generators = ["models", "utils"]
+utils = []

@@ -61,8 +61,8 @@ Important details:
 - `[tool.pymetrica].exclude` skips matching Python files after layer discovery,
   so excluded directories can still appear as empty layers or in folder counts
 
-This layer model is what powers both the per-layer metrics and the instability
-analysis.
+This layer model powers the per-layer metrics. Architecture Stats supplements
+it with resolved module dependencies for coupling and instability analysis.
 
 ## Data Models
 
