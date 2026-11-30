@@ -8,10 +8,6 @@ PackagePath = tuple[str, ...]
 SYNTHETIC_ROOT = "<root>"
 
 
-def _stable_hash(kind: str, name: str) -> str:
-    return sha256(f"{kind}:{name}".encode()).hexdigest()
-
-
 def _component_code_hash(
     component_name: str,
     concrete_modules: list[str],
@@ -60,37 +56,6 @@ def _root_name(
     return SYNTHETIC_ROOT, True
 
 
-def _new_container(
-    name: str,
-    depth_level: int,
-    parent_container_name: str | None,
-    concrete_packages: list[str],
-) -> Container:
-    return Container(
-        hash=_stable_hash("container", name),
-        name=name,
-        depth_level=depth_level,
-        parent_container_name=parent_container_name,
-        concrete_packages=concrete_packages,
-        childs=[],
-    )
-
-
-def _new_component(
-    name: str,
-    parent: Container,
-) -> Component:
-    return Component(
-        hash=_stable_hash("component", name),
-        name=name,
-        depth_level=parent.depth_level + 1,
-        parent_container_name=parent.name,
-        concrete_modules=[],
-        dependencies=[],
-        lloc_number=0,
-    )
-
-
 class _ArchitectureBuilder:
     def __init__(self, graph: Graph, max_container_levels: int) -> None:
         self.graph = graph
@@ -99,7 +64,7 @@ class _ArchitectureBuilder:
         self.max_package_parts = (
             max_container_levels - 1 if synthetic_root else max_container_levels
         )
-        self.root = _new_container(
+        self.root = Container(
             name=root_name,
             depth_level=0,
             parent_container_name=None,
@@ -130,7 +95,7 @@ class _ArchitectureBuilder:
                 continue
             parent_name = ".".join(package[:-1]) if package[:-1] else self.root.name
             parent = self.containers[parent_name]
-            container = _new_container(
+            container = Container(
                 name=name,
                 depth_level=parent.depth_level + 1,
                 parent_container_name=parent.name,
@@ -141,7 +106,11 @@ class _ArchitectureBuilder:
 
     def _ensure_component(self, name: str, parent_name: str) -> Component:
         if name not in self.components:
-            component = _new_component(name, self.containers[parent_name])
+            component = Component(
+                name=name,
+                depth_level=self.containers[parent_name].depth_level + 1,
+                parent_container_name=self.containers[parent_name].name,
+            )
             self.components[name] = component
             self.containers[parent_name].childs.append(component)
         return self.components[name]
