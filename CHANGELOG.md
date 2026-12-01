@@ -6,6 +6,8 @@
 
 ### Fix
 
+* fix(tests): correct broken tests ([`a514e14`](https://github.com/JuanJFarina/pymetrica/commit/a514e14e9d0f61ea040cdfc6982bf6e5ac51f572))
+
 * fix(config): solve small lint issue ([`be1a57e`](https://github.com/JuanJFarina/pymetrica/commit/be1a57eebe4f3bdc5ef7a5fbb3aff9245e4e8e4e))
 
 * fix(code): improve architecture health reports ([`db715b5`](https://github.com/JuanJFarina/pymetrica/commit/db715b59571a7c091345461d65a4ff1d6aacd444))
