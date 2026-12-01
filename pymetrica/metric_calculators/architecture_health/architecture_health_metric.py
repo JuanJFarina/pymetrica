@@ -17,7 +17,11 @@ class ArchitectureHealthResults(Results):
 
     @property
     def dict_(self) -> dict[str, object]:
-        return {layer: stats.model_dump() for layer, stats in self.layers.items() if layer != "root"}
+        return {
+            layer: stats.model_dump()
+            for layer, stats in self.layers.items()
+            if layer != "root"
+        }
 
     @property
     def json_(self) -> str:
@@ -49,7 +53,9 @@ class ArchitectureHealthMetric(Metric[ArchitectureHealthResults]):
         violations_items = violations.items()
 
         if not violations_items:
-            return ("-" * 30) + " NO LAYER DEPENDENCIES VIOLATIONS " + ("-" * 30) + "\n\n"
+            return (
+                ("-" * 30) + " NO LAYER DEPENDENCIES VIOLATIONS " + ("-" * 30) + "\n\n"
+            )
 
         message = ("-" * 30) + " LAYER DEPENDENCIES VIOLATIONS " + ("-" * 30) + "\n\n"
         for layer, dependencies in violations.items():
