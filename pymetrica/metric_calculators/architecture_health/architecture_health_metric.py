@@ -31,6 +31,8 @@ class ArchitectureHealthMetric(Metric[ArchitectureHealthResults]):
     def summary(self) -> str:
         summary = "\nArchitecture Health:\n"
         for layer, stats in self.results.layers.items():
+            if layer == "root":
+                continue
             dependencies = ", ".join(stats.dependencies) or "none"
             summary += (
                 f"  {layer} layer:\n"

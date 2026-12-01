@@ -4,28 +4,28 @@ flowchart TB
     subgraph container_0["pymetrica"]
         direction TB
         component_8a02639861b17030["__main__ (0.0k)"]
-        component_d3a0803ab63b68a5["codebase_parser (0.1k)"]
-        component_36124591e88176cf["metric_calculators (1.8k)"]
-        component_8c16ae51503d9045["models (0.2k)"]
-        component_4e1a71efde1d582c["report_generators (0.1k)"]
+        component_4bd0042bb2ea1ae8["codebase_parser (0.1k)"]
+        component_f5de0762e0cb6867["metric_calculators (2.0k)"]
+        component_2b77f09580aaccaa["models (0.2k)"]
+        component_f53b2510df10770a["report_generators (0.1k)"]
         component_50474a77924c7ea9["run_all (0.1k)"]
         component_451d21747f1d28e5["status (0.0k)"]
-        component_44d5b4d5922c982a["utils (0.1k)"]
+        component_1062c70af63804ea["utils (0.1k)"]
     end
-    component_8a02639861b17030 -->|7| component_36124591e88176cf
+    component_8a02639861b17030 -->|7| component_f5de0762e0cb6867
     component_8a02639861b17030 -->|1| component_50474a77924c7ea9
     component_8a02639861b17030 -->|1| component_451d21747f1d28e5
-    component_d3a0803ab63b68a5 -->|2| component_8c16ae51503d9045
-    component_d3a0803ab63b68a5 -->|4| component_44d5b4d5922c982a
-    component_36124591e88176cf -->|7| component_d3a0803ab63b68a5
-    component_36124591e88176cf -->|47| component_8c16ae51503d9045
-    component_36124591e88176cf -->|7| component_4e1a71efde1d582c
-    component_36124591e88176cf -->|29| component_44d5b4d5922c982a
-    component_8c16ae51503d9045 -->|2| component_44d5b4d5922c982a
-    component_4e1a71efde1d582c -->|6| component_8c16ae51503d9045
-    component_50474a77924c7ea9 -->|1| component_d3a0803ab63b68a5
-    component_50474a77924c7ea9 -->|7| component_36124591e88176cf
-    component_50474a77924c7ea9 -->|1| component_8c16ae51503d9045
-    component_50474a77924c7ea9 -->|1| component_4e1a71efde1d582c
-    component_50474a77924c7ea9 -->|2| component_44d5b4d5922c982a
-    component_451d21747f1d28e5 -->|1| component_44d5b4d5922c982a
+    component_4bd0042bb2ea1ae8 -->|2| component_2b77f09580aaccaa
+    component_4bd0042bb2ea1ae8 -->|4| component_1062c70af63804ea
+    component_f5de0762e0cb6867 -->|7| component_4bd0042bb2ea1ae8
+    component_f5de0762e0cb6867 -->|47| component_2b77f09580aaccaa
+    component_f5de0762e0cb6867 -->|7| component_f53b2510df10770a
+    component_f5de0762e0cb6867 -->|29| component_1062c70af63804ea
+    component_2b77f09580aaccaa -->|2| component_1062c70af63804ea
+    component_f53b2510df10770a -->|6| component_2b77f09580aaccaa
+    component_50474a77924c7ea9 -->|1| component_4bd0042bb2ea1ae8
+    component_50474a77924c7ea9 -->|7| component_f5de0762e0cb6867
+    component_50474a77924c7ea9 -->|1| component_2b77f09580aaccaa
+    component_50474a77924c7ea9 -->|1| component_f53b2510df10770a
+    component_50474a77924c7ea9 -->|2| component_1062c70af63804ea
+    component_451d21747f1d28e5 -->|1| component_1062c70af63804ea

@@ -267,3 +267,117 @@ def test_rejects_container_depth_below_one() -> None:
             Graph(nodes=[], edges=[]),
             max_container_levels=0,
         )
+
+
+def test_shows_initializer_when_a_dependency_trace_ends_there() -> None:
+    graph = Graph(
+        nodes=[
+            Node(
+                name="acme.consumer",
+                dependencies=["acme.api.__init__"],
+            ),
+            Node(name="acme.api.__init__", dependencies=[]),
+        ],
+        edges=[
+            Edge(
+                source="acme.consumer",
+                target="acme.api.__init__",
+                weight=1,
+            ),
+        ],
+    )
+
+    architecture = from_graph_to_architecture(graph, max_container_levels=2)
+
+    consumer = _child(architecture, "acme.consumer")
+    api = _child(architecture, "acme.api")
+    assert isinstance(consumer, Component)
+    assert isinstance(api, Container)
+    initializer = _child(api, "acme.api.__init__")
+    assert isinstance(initializer, Component)
+    assert consumer.dependencies == [
+        Dependency(target="acme.api.__init__", weight=1),
+    ]
+
+
+def test_shows_only_initializer_dependencies_outside_its_package_subtree() -> None:
+    graph = Graph(
+        nodes=[
+            Node(
+                name="acme.api.__init__",
+                dependencies=["acme.api.service", "acme.domain.model"],
+            ),
+            Node(name="acme.api.service", dependencies=[]),
+            Node(name="acme.domain.model", dependencies=[]),
+        ],
+        edges=[
+            Edge(
+                source="acme.api.__init__",
+                target="acme.api.service",
+                weight=1,
+            ),
+            Edge(
+                source="acme.api.__init__",
+                target="acme.domain.model",
+                weight=1,
+            ),
+        ],
+    )
+
+    architecture = from_graph_to_architecture(graph, max_container_levels=2)
+
+    api = _child(architecture, "acme.api")
+    assert isinstance(api, Container)
+    initializer = _child(api, "acme.api.__init__")
+    assert isinstance(initializer, Component)
+    assert initializer.dependencies == [
+        Dependency(target="acme.domain.model", weight=1),
+    ]
+
+
+def test_counts_hidden_initializer_code_in_a_collapsed_component() -> None:
+    def build_api_component(initializer_hash: str) -> Component:
+        graph = Graph(
+            nodes=[
+                Node(
+                    name="acme.api.__init__",
+                    dependencies=[],
+                    code_hash=initializer_hash,
+                    lloc_number=2,
+                ),
+                Node(
+                    name="acme.api.service",
+                    dependencies=[],
+                    code_hash="service",
+                    lloc_number=5,
+                ),
+            ],
+            edges=[],
+        )
+        architecture = from_graph_to_architecture(graph, max_container_levels=1)
+        component = _child(architecture, "acme.api")
+        assert isinstance(component, Component)
+        return component
+
+    component = build_api_component("initializer-a")
+
+    assert component.concrete_modules == [
+        "acme.api.__init__",
+        "acme.api.service",
+    ]
+    assert component.lloc_number == 7
+    assert component.hash != build_api_component("initializer-b").hash
+
+
+def test_hides_initializer_without_architecturally_relevant_dependencies() -> None:
+    graph = Graph(
+        nodes=[
+            Node(name="acme.main", dependencies=[]),
+            Node(name="acme.api.__init__", dependencies=[]),
+        ],
+        edges=[],
+    )
+
+    architecture = from_graph_to_architecture(graph, max_container_levels=2)
+
+    assert [child.name for child in architecture.childs] == ["acme.main"]

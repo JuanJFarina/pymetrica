@@ -41,9 +41,9 @@ def test_reports_layer_size_and_outgoing_dependencies(
 ) -> None:
     metric = ArchitectureHealthCalculator().calculate_metric(big_codebase)
 
-    assert metric.results.layers["exception_handlers"].size_klloc == approx(0.004)
-    assert metric.results.layers["middlewares"].size_klloc == approx(0.013)
-    assert metric.results.layers["routes"].size_klloc == approx(0.005)
+    assert metric.results.layers["exception_handlers"].size_klloc == approx(0.006)
+    assert metric.results.layers["middlewares"].size_klloc == approx(0.015)
+    assert metric.results.layers["routes"].size_klloc == approx(0.007)
     assert metric.results.layers["root"].size_klloc == approx(0.011)
     assert metric.results.layers["root"].dependencies == [
         "exception_handlers",
@@ -66,12 +66,9 @@ def test_formats_results_through_the_metric_summary(
     metric = ArchitectureHealthCalculator().calculate_metric(big_codebase)
 
     assert "\nArchitecture Health:\n" in metric.summary
-    assert "  root layer:\n" in metric.summary
+    assert "  root layer:\n" not in metric.summary
     assert "    size: 0.0 kLLOC\n" in metric.summary
     assert "    instability: " in metric.summary
-    assert (
-        "    dependencies: exception_handlers, middlewares, routes\n" in metric.summary
-    )
 
 
 def test_reuses_one_graph_for_stats_and_optional_diagram(
@@ -110,8 +107,7 @@ def test_command_uses_the_standard_metric_report() -> None:
     assert result.exit_code == 0
     assert "Metric: Architecture Health" in result.output
     assert "Description: Architecture Health summarizes" in result.output
-    assert "root layer:" in result.output
-    assert "dependencies: exception_handlers, middlewares, routes" in result.output
+    assert "root layer:" not in result.output
 
 
 def test_diagram_filename_enables_diagram_generation(tmp_path: Path) -> None:
