@@ -66,9 +66,9 @@ def test_formats_results_through_the_metric_summary(
     metric = ArchitectureHealthCalculator().calculate_metric(big_codebase)
 
     assert "\nArchitecture Health:\n" in metric.summary
-    assert "  root layer:\n" not in metric.summary
-    assert "    size: 0.0 kLLOC\n" in metric.summary
-    assert "    instability: " in metric.summary
+    assert "  Layer root:\n" not in metric.summary
+    assert "    Size: 0.0 kLLOC\n" in metric.summary
+    assert "    Instability: " in metric.summary
 
 
 def test_reuses_one_graph_for_stats_and_optional_diagram(
@@ -107,7 +107,7 @@ def test_command_uses_the_standard_metric_report() -> None:
     assert result.exit_code == 0
     assert "Metric: Architecture Health" in result.output
     assert "Description: Architecture Health summarizes" in result.output
-    assert "root layer:" not in result.output
+    assert "Layer root:" not in result.output
 
 
 def test_diagram_filename_enables_diagram_generation(tmp_path: Path) -> None:
