@@ -5,26 +5,26 @@ flowchart TB
         direction TB
         component_8a02639861b17030["__main__ (0.0k)"]
         component_4bd0042bb2ea1ae8["codebase_parser (0.1k)"]
-        component_d0578bc7a9a7f760["metric_calculators (2.0k)"]
+        component_3f95b32bbaf06e72["metric_calculators (2.0k)"]
         component_2b77f09580aaccaa["models (0.2k)"]
         component_f53b2510df10770a["report_generators (0.1k)"]
         component_50474a77924c7ea9["run_all (0.1k)"]
         component_451d21747f1d28e5["status (0.0k)"]
         component_1062c70af63804ea["utils (0.1k)"]
     end
-    component_8a02639861b17030 -->|7| component_d0578bc7a9a7f760
+    component_8a02639861b17030 -->|7| component_3f95b32bbaf06e72
     component_8a02639861b17030 -->|1| component_50474a77924c7ea9
     component_8a02639861b17030 -->|1| component_451d21747f1d28e5
     component_4bd0042bb2ea1ae8 -->|2| component_2b77f09580aaccaa
     component_4bd0042bb2ea1ae8 -->|4| component_1062c70af63804ea
-    component_d0578bc7a9a7f760 -->|7| component_4bd0042bb2ea1ae8
-    component_d0578bc7a9a7f760 -->|47| component_2b77f09580aaccaa
-    component_d0578bc7a9a7f760 -->|7| component_f53b2510df10770a
-    component_d0578bc7a9a7f760 -->|29| component_1062c70af63804ea
+    component_3f95b32bbaf06e72 -->|7| component_4bd0042bb2ea1ae8
+    component_3f95b32bbaf06e72 -->|47| component_2b77f09580aaccaa
+    component_3f95b32bbaf06e72 -->|7| component_f53b2510df10770a
+    component_3f95b32bbaf06e72 -->|29| component_1062c70af63804ea
     component_2b77f09580aaccaa -->|2| component_1062c70af63804ea
     component_f53b2510df10770a -->|6| component_2b77f09580aaccaa
     component_50474a77924c7ea9 -->|1| component_4bd0042bb2ea1ae8
-    component_50474a77924c7ea9 -->|7| component_d0578bc7a9a7f760
+    component_50474a77924c7ea9 -->|7| component_3f95b32bbaf06e72
     component_50474a77924c7ea9 -->|1| component_2b77f09580aaccaa
     component_50474a77924c7ea9 -->|1| component_f53b2510df10770a
     component_50474a77924c7ea9 -->|2| component_1062c70af63804ea
