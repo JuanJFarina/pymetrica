@@ -27,6 +27,12 @@ def _diagram_output_filename(
 
 @click.command()
 @click.option(
+    "-a",
+    "--audit",
+    is_flag=True,
+    help="Whether to fail if the architecture health is not met.",
+)
+@click.option(
     "-rt",
     "--report-type",
     type=click.Choice(REPORTS_MAPPING),
@@ -64,6 +70,7 @@ def architecture_health(
     group_deps_to_container: bool = False,
     diagram_filename: str | None = None,
     report_type: str = "BASIC_TERMINAL",
+    audit: bool = False,
 ) -> None:
     update_config_from_pyproject(dir_path)
     codebase = parse_codebase(dir_path)
@@ -82,5 +89,5 @@ def architecture_health(
     )
 
     report_generator = REPORTS_MAPPING[report_type]([analysis.metric])
-    report = report_generator.long_report()
+    report = report_generator.long_report(audit)
     report.echo_and_exit()

@@ -24,11 +24,11 @@ def test_creates_module_name_from_source_root(tmp_path: Path) -> None:
     assert filepath_to_module_name(module, root) == "acme.api.routes"
 
 
-def test_maps_init_file_to_its_package_name(tmp_path: Path) -> None:
+def test_gives_init_module_a_collision_free_name(tmp_path: Path) -> None:
     root = tmp_path / "acme"
     module = root / "api" / "__init__.py"
     module.parent.mkdir(parents=True)
     (root / "__init__.py").write_text("", encoding="utf-8")
     module.write_text("", encoding="utf-8")
 
-    assert filepath_to_module_name(module, root) == "acme.api"
+    assert filepath_to_module_name(module, root) == "acme.api.__init__"

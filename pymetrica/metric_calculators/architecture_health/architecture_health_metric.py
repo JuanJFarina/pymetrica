@@ -17,7 +17,11 @@ class ArchitectureHealthResults(Results):
 
     @property
     def dict_(self) -> dict[str, object]:
-        return {layer: stats.model_dump() for layer, stats in self.layers.items()}
+        return {
+            layer: stats.model_dump()
+            for layer, stats in self.layers.items()
+            if layer != "root"
+        }
 
     @property
     def json_(self) -> str:
@@ -31,22 +35,29 @@ class ArchitectureHealthMetric(Metric[ArchitectureHealthResults]):
     def summary(self) -> str:
         summary = "\nArchitecture Health:\n"
         for layer, stats in self.results.layers.items():
+            if layer == "root":
+                continue
             dependencies = ", ".join(stats.dependencies) or "none"
             summary += (
-                f"  {layer} layer:\n"
-                f"    size: {stats.size_klloc:.1f} kLLOC\n"
-                f"    instability: {stats.instability}\n"
-                f"    dependencies: {dependencies}\n"
+                f"  Layer {layer}:\n"
+                f"    Size: {stats.size_klloc:.1f} kLLOC\n"
+                f"    Instability: {stats.instability}\n"
+                f"    Dependencies: {dependencies}\n"
             )
         return summary
 
     @property
     def fail_message(self) -> str:
         violations = self._dependency_violations()
-        if not violations:
-            return ""
 
-        message = ("-" * 30) + " ARCHITECTURE DETAILS " + ("-" * 30) + "\n\n"
+        violations_items = violations.items()
+
+        if not violations_items:
+            return (
+                ("-" * 30) + " NO LAYER DEPENDENCIES VIOLATIONS " + ("-" * 30) + "\n\n"
+            )
+
+        message = ("-" * 30) + " LAYER DEPENDENCIES VIOLATIONS " + ("-" * 30) + "\n\n"
         for layer, dependencies in violations.items():
             allowed = Config.allowed_layer_dependencies[layer]
             message += (
@@ -57,7 +68,7 @@ class ArchitectureHealthMetric(Metric[ArchitectureHealthResults]):
         return message
 
     def exceeds_threshold(self, audit: bool = False) -> bool:
-        return bool(self._dependency_violations())
+        return audit or bool(self._dependency_violations())
 
     def _dependency_violations(self) -> dict[str, list[str]]:
         violations = dict[str, list[str]]()

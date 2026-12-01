@@ -22,10 +22,7 @@ def filepath_to_module_name(
     except ValueError as error:
         raise ValueError(f"{module} is outside the codebase root {root}") from error
 
-    if relative.name == "__init__.py":
-        relative = relative.parent
-    else:
-        relative = relative.with_suffix("")
+    relative = relative.with_suffix("")
 
     return ".".join(relative.parts)
 
@@ -214,16 +211,10 @@ def create_graph(codebase: Codebase) -> Graph:
             filepath_to_module_name(code.filepath, codebase.root_folder_path),
             code,
         )
-        for code in codebase.non_init_files
+        for code in codebase.files
     ]
     modules.sort(key=lambda module: module[0])
-    module_names = {name for name, _ in modules}
-    package_names = {
-        filepath_to_module_name(code.filepath, codebase.root_folder_path)
-        for code in codebase.files
-        if code.filename == "__init__.py"
-    }
-    dependency_targets = module_names | package_names
+    dependency_targets = {name for name, _ in modules}
     nodes = list[Node]()
 
     for module_name, code in modules:

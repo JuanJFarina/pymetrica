@@ -2,7 +2,22 @@
 
 
 
-## v1.7.1 (2026-11-30)
+## v1.7.2 (2026-12-01)
+
+### Fix
+
+* fix(tests): correct broken tests ([`a514e14`](https://github.com/JuanJFarina/pymetrica/commit/a514e14e9d0f61ea040cdfc6982bf6e5ac51f572))
+
+* fix(config): solve small lint issue ([`be1a57e`](https://github.com/JuanJFarina/pymetrica/commit/be1a57eebe4f3bdc5ef7a5fbb3aff9245e4e8e4e))
+
+* fix(code): improve architecture health reports ([`db715b5`](https://github.com/JuanJFarina/pymetrica/commit/db715b59571a7c091345461d65a4ff1d6aacd444))
+
+* fix(code): improve architecture health init processing ([`df9d844`](https://github.com/JuanJFarina/pymetrica/commit/df9d844748597ec18467360eb6bfb33e9a5ad136))
+
+* fix(config): remove unneeded constant ([`2641666`](https://github.com/JuanJFarina/pymetrica/commit/264166684e74e187dd4aa6adb24918298f1753c1))
+
+
+## v1.7.1 (2026-12-01)
 
 ### Fix
 
