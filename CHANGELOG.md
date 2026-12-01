@@ -6,6 +6,8 @@
 
 ### Fix
 
+* fix(code): improve architecture health reports ([`db715b5`](https://github.com/JuanJFarina/pymetrica/commit/db715b59571a7c091345461d65a4ff1d6aacd444))
+
 * fix(code): improve architecture health init processing ([`df9d844`](https://github.com/JuanJFarina/pymetrica/commit/df9d844748597ec18467360eb6bfb33e9a5ad136))
 
 * fix(config): remove unneeded constant ([`2641666`](https://github.com/JuanJFarina/pymetrica/commit/264166684e74e187dd4aa6adb24918298f1753c1))
