@@ -24,9 +24,9 @@ flowchart TB
                 direction TB
                 component_da76a69842120ffe["architecture_builder (0.2k)"]
                 component_f4d6cede0a764463["architecture_health_calculator (0.1k)"]
-                component_4bd3c556853d0f82["architecture_health_metric (0.1k)"]
+                component_f02df0d8a767e4de["architecture_health_metric (0.1k)"]
                 component_4bee90ed11716267["diagram_generator (0.1k)"]
-                component_b7f29f690c59e7d4["get_architecture_health (0.1k)"]
+                component_f97bfaa3f1ab6be3["get_architecture_health (0.1k)"]
                 component_0c4fdcb37af5b1b4["graph_builder (0.2k)"]
             end
             subgraph container_5["base_stats"]
@@ -92,7 +92,7 @@ flowchart TB
         end
     end
     component_8a02639861b17030 -->|1| component_6219a78cfd8dfdc9
-    component_8a02639861b17030 -->|1| component_b7f29f690c59e7d4
+    component_8a02639861b17030 -->|1| component_f97bfaa3f1ab6be3
     component_8a02639861b17030 -->|1| component_61409521ff1894ea
     component_8a02639861b17030 -->|1| component_1781ac4cd86b26c8
     component_8a02639861b17030 -->|1| component_d47c1defcbc2c5c5
@@ -128,7 +128,7 @@ flowchart TB
     component_da76a69842120ffe -->|1| component_1672deb12212c4ec
     component_da76a69842120ffe -->|1| component_42576e4251dca80a
     component_f4d6cede0a764463 -->|1| component_da76a69842120ffe
-    component_f4d6cede0a764463 -->|1| component_4bd3c556853d0f82
+    component_f4d6cede0a764463 -->|1| component_f02df0d8a767e4de
     component_f4d6cede0a764463 -->|1| component_4bee90ed11716267
     component_f4d6cede0a764463 -->|1| component_0c4fdcb37af5b1b4
     component_f4d6cede0a764463 -->|1| component_1672deb12212c4ec
@@ -136,15 +136,15 @@ flowchart TB
     component_f4d6cede0a764463 -->|1| component_7a349b8bf946dcf4
     component_f4d6cede0a764463 -->|1| component_42576e4251dca80a
     component_f4d6cede0a764463 -->|1| component_f5f2b6122a3c7236
-    component_4bd3c556853d0f82 -->|1| component_f05a35c800b73da6
-    component_4bd3c556853d0f82 -->|1| component_e280a711a544f4a9
-    component_4bd3c556853d0f82 -->|1| component_07b61a273b634985
+    component_f02df0d8a767e4de -->|1| component_f05a35c800b73da6
+    component_f02df0d8a767e4de -->|1| component_e280a711a544f4a9
+    component_f02df0d8a767e4de -->|1| component_07b61a273b634985
     component_4bee90ed11716267 -->|1| component_1672deb12212c4ec
-    component_b7f29f690c59e7d4 -->|1| component_a19d51582afe3689
-    component_b7f29f690c59e7d4 -->|1| component_f4d6cede0a764463
-    component_b7f29f690c59e7d4 -->|1| component_d2dc08c1943dc808
-    component_b7f29f690c59e7d4 -->|1| component_a093f1767f5fbcf2
-    component_b7f29f690c59e7d4 -->|1| component_07b61a273b634985
+    component_f97bfaa3f1ab6be3 -->|1| component_a19d51582afe3689
+    component_f97bfaa3f1ab6be3 -->|1| component_f4d6cede0a764463
+    component_f97bfaa3f1ab6be3 -->|1| component_d2dc08c1943dc808
+    component_f97bfaa3f1ab6be3 -->|1| component_a093f1767f5fbcf2
+    component_f97bfaa3f1ab6be3 -->|1| component_07b61a273b634985
     component_0c4fdcb37af5b1b4 -->|1| component_f2b6638f100c441c
     component_0c4fdcb37af5b1b4 -->|1| component_7a349b8bf946dcf4
     component_0c4fdcb37af5b1b4 -->|1| component_42576e4251dca80a
