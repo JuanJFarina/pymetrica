@@ -22,8 +22,8 @@ class HalsteadVolumeVisitor(ast.NodeVisitor):
         self.generic_visit(node)
 
     def visit_BoolOp(self, node: ast.BoolOp) -> None:
-        # Boolean operators (and, or)
-        self.operators.append(type(node.op).__name__)
+        # Python groups a chain such as a and b and c into one BoolOp.
+        self.operators.extend([type(node.op).__name__] * (len(node.values) - 1))
         self.generic_visit(node)
 
     def visit_Compare(self, node: ast.Compare) -> None:

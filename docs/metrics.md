@@ -87,7 +87,8 @@ The long report also includes per-layer Halstead values.
 The visitor counts operators for assignments, augmented assignments, binary,
 unary, boolean, and comparison operations, `if`/`for`/`while`, and function and
 class definitions. It counts operands from function names, class names, names,
-attributes, and constants.
+attributes, and constants. Each boolean operator counts separately, so
+`a and b and c` contributes two operators and three operands.
 
 ## Primitive Obsession (PO)
 
