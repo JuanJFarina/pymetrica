@@ -66,7 +66,7 @@ class Analysis(BaseModel):
 
 def analyze_type(parsed_type: TypeAnnotation) -> Analysis:
     if parsed_type.type == "Union" and all(
-        analyze_type(arg) for arg in parsed_type.args or []
+        analyze_type(arg).is_valid for arg in parsed_type.args or []
     ):
         parsed_type.is_primitive = all(
             arg.is_primitive for arg in parsed_type.args or []
@@ -85,7 +85,8 @@ def analyze_type(parsed_type: TypeAnnotation) -> Analysis:
         parsed_type.is_primitive = True
         return Analysis(is_valid=True, is_primitive=True, is_targeted=False)
     if parsed_type.type in TARGETS and (
-        not parsed_type.args or all(analyze_type(arg) for arg in parsed_type.args)
+        not parsed_type.args
+        or all(analyze_type(arg).is_valid for arg in parsed_type.args)
     ):
         parsed_type.is_primitive = True
         parsed_type.is_targeted = True

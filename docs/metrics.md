@@ -106,7 +106,8 @@ attributes such as `typing.Any`, subscripted built-in containers such as
 `list[int]` or `dict[str, Any]`, and PEP 604 `|` unions when every member is a
 supported primitive or targeted container form. Unsupported annotations,
 including many custom types and uppercase typing aliases such as `typing.List`,
-are ignored for this metric.
+are ignored for this metric. This also applies inside a container or union.
+For example, `list[int] | Box[str]` contributes to neither count.
 
 Short-report fields:
 
